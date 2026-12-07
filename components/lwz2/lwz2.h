@@ -79,6 +79,16 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   bool apply_profile();
   bool request_clock_shift(int hours);
   void set_write_status_text_sensor(text_sensor::TextSensor *s) { write_status_ = s; }
+  // Staged writes: number entities only collect changes (by P number). commit_staged() writes
+  // them block by block: fresh GET, all staged fields of the block replaced, one SET, readback.
+  // Unchanged parameters are never sent from the cache. request_*() stay the direct single path.
+  bool stage_parameter(uint8_t id, float value);
+  bool commit_staged();
+  void discard_staged();
+  std::string staged_summary() const;
+  static constexpr uint8_t SETPOINT_PARAMETERS[4]{1, 2, 4, 5};
+  static constexpr uint8_t FAN_STAGE_PARAMETERS[2]{7, 8};
+  static constexpr uint8_t HEATING_CURVE_PARAMETERS[3]{13, 14, 15};
   // Local controls only; none writes LWZ parameters.
   void set_dynamic_interval(uint32_t v) { dynamic_interval_ms_ = v; reschedule_poll_(); }
   void set_config_interval(uint32_t v) { config_interval_ms_ = v; next_config_ms_ = millis() + v; }
@@ -314,6 +324,14 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   uint32_t write_read_ms_{0}, last_clock_request_ms_{0};
   bool clock_request_seen_{false};
   std::vector<uint8_t> write_expected_;
+  std::map<uint8_t, float> staged_, staged_original_;  // P number -> staged / previously shown value
+  bool batch_active_{false}, batch_block_{false};
+  uint8_t batch_written_{0}, batch_unchanged_{0};
+  bool batch_next_();
+  bool staged_in_block_(uint8_t command) const;
+  float shown_value_(uint8_t id) const;
+  void staged_publish_(uint8_t id, float value);
+  void staged_republish_(uint8_t command);
   number::Number *setpoints_[4]{nullptr, nullptr, nullptr, nullptr};
   number::Number *heating_curve_[3]{nullptr, nullptr, nullptr};
   text_sensor::TextSensor *write_status_{nullptr};
@@ -509,7 +527,7 @@ class LWZParameterNumber : public number::Number {
  public:
   void set_parent(LWZ2Component *p, uint8_t id) { parent_ = p; id_ = id; }
  protected:
-  void control(float value) override { if (parent_) parent_->request_parameter(id_, value); }
+  void control(float value) override { if (parent_) parent_->stage_parameter(id_, value); }
   LWZ2Component *parent_{nullptr};
   uint8_t id_{0};
 };
@@ -517,7 +535,9 @@ class LWZSetpointNumber : public number::Number {
  public:
   void set_parent(LWZ2Component *parent, uint8_t index) { parent_ = parent; index_ = index; }
  protected:
-  void control(float value) override { if (parent_) parent_->request_setpoint(index_, value); }
+  void control(float value) override {
+    if (parent_ && index_ < 4) parent_->stage_parameter(LWZ2Component::SETPOINT_PARAMETERS[index_], value);
+  }
   LWZ2Component *parent_{nullptr};
   uint8_t index_{0};
 };
@@ -525,7 +545,9 @@ class LWZHeatingCurveNumber : public number::Number {
  public:
   void set_parent(LWZ2Component *parent, uint8_t index) { parent_ = parent; index_ = index; }
  protected:
-  void control(float value) override { if (parent_) parent_->request_heating_curve(index_, value); }
+  void control(float value) override {
+    if (parent_ && index_ < 3) parent_->stage_parameter(LWZ2Component::HEATING_CURVE_PARAMETERS[index_], value);
+  }
   LWZ2Component *parent_{nullptr};
   uint8_t index_{0};
 };
@@ -555,7 +577,9 @@ class LWZFanStageNumber : public number::Number {
  public:
   void set_parent(LWZ2Component *p, uint8_t i) { parent_ = p; index_ = i; }
  protected:
-  void control(float v) override { if (parent_) parent_->request_fan_stage(index_, v); }
+  void control(float v) override {
+    if (parent_ && index_ < 2) parent_->stage_parameter(LWZ2Component::FAN_STAGE_PARAMETERS[index_], v);
+  }
   LWZ2Component *parent_{nullptr};
   uint8_t index_{0};
 };

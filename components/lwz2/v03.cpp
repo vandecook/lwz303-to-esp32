@@ -6,6 +6,8 @@ namespace esphome::lwz2 {
 
 void LWZ2Component::set_writes_enabled(bool enabled) {
   writes_enabled_ = enabled;
+  // Read only again: staged changes are dropped and the entities show the device values.
+  if (!enabled && !staged_.empty()) discard_staged();
   if (write_stage_ == WriteStage::NONE)
     publish_write_status_(enabled ? "ready: manual writes enabled; hardware validation pending" : "disabled: read only");
 }
@@ -189,6 +191,25 @@ void LWZ2Component::finish_write_(const std::string &status) {
   write_parameter_ = -1;
   sending_set_ = false;
   write_expected_.clear();
+  if (!batch_block_) return;
+  batch_block_ = false;
+  const bool verified = status.rfind("verified:", 0) == 0;
+  const bool failed = status.rfind("FAILED", 0) == 0;
+  if (verified || failed) {
+    // Verified: done. Failed: the readback already shows the device values; never retried automatically.
+    for (auto it = staged_.begin(); it != staged_.end();) {
+      const auto *base = parameter_rule_(it->first);
+      if (base && parameter_layout_(*base).command == write_command_) {
+        staged_original_.erase(it->first); it = staged_.erase(it);
+      } else ++it;
+    }
+  } else staged_republish_(write_command_);  // No SET was sent: the block stays staged.
+  if (verified) {
+    if (status.find("no SET") != std::string::npos) batch_unchanged_++; else batch_written_++;
+    if (batch_active_) { batch_next_(); return; }
+  }
+  batch_active_ = false;
+  publish_write_status_(status + "; batch stopped, " + std::to_string(staged_.size()) + " staged change(s) kept");
 }
 
 bool LWZ2Component::request_setpoint(uint8_t index, float value) {
@@ -237,7 +258,23 @@ void LWZ2Component::write_response_(const std::vector<uint8_t> &frame) {
   if (write_stage_ == WriteStage::READ) {
     write_expected_ = data;
     write_read_ms_ = millis();
-    if (write_parameter_ >= 0) {
+    if (batch_block_) {
+      // Every staged field of this block goes into one SET; all other bytes come from this fresh read.
+      for (const auto &entry : staged_) {
+        const auto *base = parameter_rule_(entry.first);
+        if (!base) continue;
+        const auto r = parameter_layout_(*base);
+        if (r.command != write_command_) continue;
+        if (!parameter_supported_(r)) { finish_write_("rejected: parameter model changed"); return; }
+        if (data.size() < r.minimum || data.size() < size_t(r.offset + r.length) || data.size() > 128) {
+          finish_write_("rejected: incomplete parameter block"); return;
+        }
+        const uint16_t raw = static_cast<uint16_t>(std::lround(entry.second * r.divisor));
+        if (r.length == 2) write_expected_[r.offset] = raw >> 8;
+        write_expected_[r.offset + r.length - 1] = raw & 255;
+      }
+      if (write_expected_ == data) { finish_write_("verified: block already holds the staged values; no SET sent"); return; }
+    } else if (write_parameter_ >= 0) {
       const auto *base = parameter_rule_(write_parameter_);
       if (!base || !parameter_supported_(*base)) { finish_write_("rejected: parameter model changed"); return; }
       const auto r = parameter_layout_(*base);

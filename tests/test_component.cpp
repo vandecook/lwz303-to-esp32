@@ -52,6 +52,7 @@ std::vector<uint8_t> frame(uint8_t command, std::vector<uint8_t> data) {
 #include "test_v06.h"
 #include "test_v062.h"
 #include "test_v07.h"
+#include "test_staged.h"
 
 static void weekly_program_tests() {
   constexpr uint8_t HEAT = 0x0B, DHW = 0x0C, FAN = 0x0D;
@@ -126,6 +127,7 @@ int main() {
   v06_tests();
   v062_tests();
   v07_tests();
+  staged_tests();
   // Decoder fixtures are derived from the documented FHEM offsets, not hardware captures.
   for (const auto *profile : {"2.06", "2.14", "2.14j", "2.16"}) {
     Test t; sensor::Sensor outside,flow,ret,dhw,gradient,low;

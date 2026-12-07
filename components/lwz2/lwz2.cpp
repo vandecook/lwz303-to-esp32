@@ -21,7 +21,7 @@ static constexpr WeeklyProgramEntities WEEKLY_PROGRAMS[]{
 };
 
 void LWZ2Component::setup() {
-  ESP_LOGI(TAG, "Starting LWZ component v0.9.2 (device FW independent of decoder profile)");
+  ESP_LOGI(TAG, "Starting LWZ component v0.10.0 (device FW independent of decoder profile)");
   parameters_invalidate_();
   this->frame_.reserve(128);
   for (auto command : {0xFB, 0xF3, 0xF4, 0xE8, 9, 0xEE, 0xFC, 0x17, 0x05, 0x0B, 0x0C, 0x0D}) {
@@ -690,7 +690,11 @@ void LWZ2Component::parse_frame_(uint8_t command, const std::vector<uint8_t> &fr
     }
     if (this->hc1_gradient_sensor_) this->hc1_gradient_sensor_->publish_state(be16u_(data) / 10.0f);
     if (this->hc1_low_end_sensor_) this->hc1_low_end_sensor_->publish_state(be16u_(data + 2) / 10.0f);
-  } else if (command == 0xFD) {
+  }
+  // Staged values stay visible until written or discarded; the batch readback shows the device.
+  if (!(batch_block_ && write_stage_ == WriteStage::VERIFY && command == write_command_))
+    staged_republish_(command);
+  if (command == 0xFD) {
     // FHEM FDfirm/hexdate: unsigned BE integer, decimal /100 and %100 (not BCD).
     // Exactly two bytes and 01.00..09.99 are a software plausibility policy,
     // not a verified list of all manufacturer versions or a layout detector.

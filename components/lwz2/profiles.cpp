@@ -103,6 +103,9 @@ bool LWZ2Component::copy_actual_to_profile() {
   v04_publish_text_("profile_action_status", "Anlagenwerte im Entwurf; noch nicht gespeichert"); return true;
 }
 bool LWZ2Component::apply_profile() {
+  if (staged_in_block_(0x05)) {
+    v04_publish_text_("profile_action_status", "Anwendung abgewiesen: geaenderte Heizkurvenwerte zuerst schreiben oder verwerfen"); return false;
+  }
   if (!writes_enabled_ || write_stage_ != WriteStage::NONE || profile_dirty_ || !selected_profile_().used || !profile_store_ok_) {
     v04_publish_text_("profile_action_status", "Anwendung abgewiesen: Schreibfreigabe, Speicherstatus, gespeichertes Profil und unveraenderter Entwurf erforderlich"); return false;
   }

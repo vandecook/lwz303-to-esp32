@@ -1,0 +1,121 @@
+// 0.10.0: number entities only stage changes; one button writes them block by block.
+void staged_tests() {
+  struct Staged : Test {
+    using LWZ2Component::WriteStage;
+    using LWZ2Component::write_stage_;
+    using LWZ2Component::write_command_;
+    using LWZ2Component::write_expected_;
+    using LWZ2Component::write_response_;
+    using LWZ2Component::write_failed_;
+    using LWZ2Component::staged_;
+    using LWZ2Component::batch_active_;
+  };
+  auto setup = [](Staged &t, text_sensor::TextSensor &status, LWZSetpointNumber &day, LWZFanStageNumber &fan,
+                  LWZParameterNumber &p3, LWZHeatingCurveNumber &gradient, LWZHeatingCurveNumber &low) {
+    t.set_parameter_overview(true); t.set_firmware("2.16"); t.set_device_model("SOL");
+    t.set_write_status_text_sensor(&status);
+    day.set_parent(&t, 0); t.set_setpoint_number(0, &day);
+    fan.set_parent(&t, 0); t.set_fan_stage_number(0, &fan);
+    p3.set_parent(&t, 3); t.set_parameter_number(3, &p3);
+    gradient.set_parent(&t, 0); t.set_heating_curve_number(0, &gradient);
+    low.set_parent(&t, 1); t.set_heating_curve_number(1, &low);
+  };
+  std::vector<uint8_t> b17(20, 0);
+  b17[0] = 0; b17[1] = 210;   // P1 21.0
+  b17[4] = 0; b17[5] = 200;   // P3 20.0
+  b17[12] = 1;                // P7 1
+  b17[19] = 0x2b;             // retained neighbour (escaping byte)
+  std::vector<uint8_t> b05(22, 0x10);
+  b05[0] = 0; b05[1] = 4;     // P13 0.4
+  b05[2] = 0; b05[3] = 25;    // P14 2.5
+  {
+    Staged t; text_sensor::TextSensor status;
+    LWZSetpointNumber day; LWZFanStageNumber fan; LWZParameterNumber p3;
+    LWZHeatingCurveNumber gradient, low;
+    setup(t, status, day, fan, p3, gradient, low);
+    t.parse_frame_(0x17, frame(0x17, b17)); t.parse_frame_(0x05, frame(0x05, b05));
+    assert(day.state == 21.0f && fan.state == 1 && p3.state == 20.0f);
+    number::Number *n = &day;
+    n->control(21.1f);  // Permission starts off: nothing staged, display unchanged.
+    assert(t.staged_.empty() && day.state == 21.0f && status.state.find("rejected:") == 0);
+    t.set_writes_enabled(true);
+    // Several steps in a row are possible now; nothing goes to the LWZ yet.
+    for (float v : {21.1f, 21.2f, 21.3f}) n->control(v);
+    static_cast<number::Number *>(&fan)->control(2);
+    static_cast<number::Number *>(&p3)->control(20.5f);
+    static_cast<number::Number *>(&gradient)->control(0.6f);
+    static_cast<number::Number *>(&low)->control(3.0f);
+    static_cast<number::Number *>(&low)->control(2.5f);  // Changed back: no longer staged.
+    static_cast<number::Number *>(&fan)->control(4);     // Out of range: rejected, previous stage kept.
+    assert(t.write_stage_ == Staged::WriteStage::NONE && t.tx.empty());
+    assert(t.staged_.size() == 4 && std::abs(t.staged_[1] - 21.3f) < 0.001f && t.staged_[7] == 2);
+    assert(std::abs(day.state - 21.3f) < 0.001f && fan.state == 2 && low.state == 2.5f);
+    assert(t.staged_summary() == "4 geaendert: P1=21.3, P3=20.5, P7=2, P13=0.6");
+    // Routine polls do not overwrite staged values.
+    t.parse_frame_(0x17, frame(0x17, b17));
+    assert(std::abs(day.state - 21.3f) < 0.001f && fan.state == 2 && std::abs(p3.state - 20.5f) < 0.001f);
+    // Commit: block 17 first (lowest P number), all three staged fields in one SET.
+    assert(t.commit_staged() && t.write_stage_ == Staged::WriteStage::READ && t.write_command_ == 0x17);
+    n->control(21.4f);  // No staging while the batch runs.
+    assert(std::abs(t.staged_[1] - 21.3f) < 0.001f);
+    t.write_response_(frame(0x17, b17));
+    auto want17 = b17; want17[1] = 213; want17[5] = 205; want17[12] = 2;
+    assert(t.write_stage_ == Staged::WriteStage::SET && t.write_expected_ == want17);
+    t.write_response_(frame(0x17, {}));
+    assert(t.write_stage_ == Staged::WriteStage::VERIFY);
+    t.write_response_(frame(0x17, want17));
+    // Next block follows directly.
+    assert(t.write_stage_ == Staged::WriteStage::READ && t.write_command_ == 0x05 && t.staged_.size() == 1);
+    t.write_response_(frame(0x05, b05));
+    auto want05 = b05; want05[1] = 6;
+    assert(t.write_stage_ == Staged::WriteStage::SET && t.write_expected_ == want05);
+    t.write_response_(frame(0x05, {}));
+    t.write_response_(frame(0x05, want05));
+    assert(t.write_stage_ == Staged::WriteStage::NONE && t.staged_.empty() && !t.batch_active_);
+    assert(status.state == "verified: staged changes written (2 block(s) set, 0 already matching)");
+    assert(t.staged_summary() == "keine");
+    assert(!t.commit_staged() && status.state.find("rejected:") == 0);
+    assert(t.tx.empty());
+  }
+  {
+    // Device already holds the value: no SET. Failed readback: block dropped, batch stops, rest kept.
+    Staged t; text_sensor::TextSensor status;
+    LWZSetpointNumber day; LWZFanStageNumber fan; LWZParameterNumber p3;
+    LWZHeatingCurveNumber gradient, low;
+    setup(t, status, day, fan, p3, gradient, low);
+    t.parse_frame_(0x17, frame(0x17, b17)); t.parse_frame_(0x05, frame(0x05, b05));
+    t.set_writes_enabled(true);
+    static_cast<number::Number *>(&gradient)->control(0.5f);
+    assert(t.commit_staged());
+    auto already = b05; already[1] = 5;
+    t.write_response_(frame(0x05, already));
+    assert(t.write_stage_ == Staged::WriteStage::NONE && t.staged_.empty());
+    assert(status.state == "verified: staged changes written (0 block(s) set, 1 already matching)");
+
+    static_cast<number::Number *>(&day)->control(22.0f);
+    static_cast<number::Number *>(&gradient)->control(0.7f);
+    assert(t.commit_staged() && t.write_command_ == 0x17);
+    t.write_response_(frame(0x17, b17));
+    t.write_failed_("lost SET ACK");  // Never resent; readback decides.
+    assert(t.write_stage_ == Staged::WriteStage::VERIFY);
+    t.parse_frame_(0x17, frame(0x17, b17));  // Readback shows the device value.
+    t.write_response_(frame(0x17, b17));
+    assert(t.write_stage_ == Staged::WriteStage::NONE && !t.batch_active_);
+    assert(status.state.find("FAILED:") == 0 && status.state.find("1 staged change(s) kept") != std::string::npos);
+    assert(t.staged_.size() == 1 && t.staged_.count(13) && day.state == 21.0f);
+    // A READ that cannot be used keeps the block staged.
+    assert(t.commit_staged());
+    t.write_response_(frame(0x05, std::vector<uint8_t>(5)));
+    assert(status.state.find("rejected:") == 0 && t.staged_.count(13) && std::abs(gradient.state - 0.7f) < 0.001f);
+    // Discard restores the value shown before staging (the device already held 0.5).
+    t.discard_staged();
+    assert(t.staged_.empty() && std::abs(gradient.state - 0.5f) < 0.001f);
+    // Turning write permission off drops staged changes.
+    static_cast<number::Number *>(&p3)->control(21.0f);
+    assert(t.staged_.size() == 1 && p3.state == 21.0f);
+    t.set_writes_enabled(false);
+    assert(t.staged_.empty() && p3.state == 20.0f);
+    assert(t.tx.empty());
+  }
+  std::cout << "PASS v0.10: staged parameter changes, multi-step edits, one SET per block, no-op blocks, failure handling, discard\n";
+}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 - 2026-12-07 (lokales Quellpaket)
+
+- **Parameter gesammelt schreiben.** Einstellfelder (Sollwerte P1/P2/P4/P5, Lüfterstufen P7/P8, Heizkurve P13–P15 und alle Felder unter „Programmierte Parameter“) schreiben nicht mehr sofort. Eine Änderung wird nur vorgemerkt und im Feld angezeigt; mehrere Schritte und mehrere Parameter hintereinander sind möglich. Routineabfragen überschreiben vorgemerkte Werte nicht.
+- Neuer Button **„Geänderte Parameter in LWZ schreiben“**: schreibt nur die geänderten Parameter, gruppiert nach Block. Je Block: frisch lesen, alle vorgemerkten Felder dieses Blocks ersetzen, genau ein SET, unabhängiges Rücklesen. Hält die LWZ den Wert schon, wird kein SET gesendet. Bei Fehler stoppt der Vorgang; der betroffene Block zeigt wieder die Gerätewerte, die übrigen Änderungen bleiben vorgemerkt. Kein automatisches Wiederholen.
+- Neuer Button **„Geänderte Parameter verwerfen“** und Textsensor **„Ausstehende Parameteränderungen“** (z. B. `2 geaendert: P13=0.6, P14=3.0`).
+- Vormerken braucht die Schreibfreigabe; Ausschalten der Schreibfreigabe verwirft vorgemerkte Änderungen. Ein Heizkurvenprofil lässt sich nicht anwenden, solange P13–P15 vorgemerkt sind.
+- Bestehende Entitäten bleiben unverändert; die neuen stehen am Listenende. Die direkten Einzel-Schreibwege (`request_parameter`, `request_setpoint` usw.) bleiben für Lambdas erhalten.
+- Folge für Home-Assistant-Automationen, die `number.set_value` auf diese Felder anwenden: danach zusätzlich den Schreib-Button drücken (`button.press`).
+
 ## 0.9.2 - 2026-11-26 (lokales Quellpaket)
 
 - Button „HK1 jetzt aktualisieren“ heißt „Heizungsparameter jetzt aktualisieren“ und liest nur noch Block `05` (P13–P20, Heizkurven HK1/HK2). Bisher markierte er zusätzlich alle Parameterblöcke als fällig; dafür gibt es seit 0.9.0 „Parameter jetzt aktualisieren“. Der Button läuft jetzt als manuelle Aktualisierung mit Anzeige in „Manuelle Aktualisierung“. „Profil Anlagenwerte jetzt lesen“ verhält sich gleich.

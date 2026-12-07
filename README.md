@@ -1,4 +1,4 @@
-# LWZ303 to ESP32 – v0.9.2
+# LWZ303 to ESP32 – v0.10.0
 
 ## Zweck des Projekts
 
@@ -24,6 +24,8 @@ Die Implementierung nutzt Informationen aus dem Projekt von **Robert Penz** sowi
 - [FHEM: 00_THZ.pm, verwendete Referenzrevision](https://github.com/mhop/fhem-mirror/blob/0178ba5567d8b203db51215d29406454f1c7d001/fhem/FHEM/00_THZ.pm) – Decoder, Datenfelder, Skalierungen und Schreibverfahren. Eine unveränderte Kopie mit Lizenz und Herkunftsnachweis ist als [Dokumentationsreferenz](docs/references/README.md) im Paket enthalten.
 
 ## Aktueller Funktionsstand
+
+**v0.10.0:** Einstellfelder schreiben nicht mehr sofort. Änderungen werden vorgemerkt („Ausstehende Parameteränderungen“) und erst mit **„Geänderte Parameter in LWZ schreiben“** übertragen, also auch mehrere Schritte oder mehrere Parameter auf einmal. Geschrieben werden nur die geänderten Parameter, je Block ein SET auf Basis eines frischen Lesens, danach Rücklesen. „Geänderte Parameter verwerfen“ nimmt die Vormerkung zurück. Schreibfreigabe ist weiterhin nötig. [Changelog](CHANGELOG.md)
 
 **v0.9.0:** Neue Abfrageplanung in drei Klassen.
 
