@@ -174,11 +174,11 @@ def parameter_schema():
         if r["unit"]:
             options["unit_of_measurement"] = r["unit"]
         if r["writable"]:
-            schema = number.number_schema(LWZParameterNumber, **options)
-        else:
+            result[cv.Optional(r.get("setting_key", r["key"]))] = number.number_schema(LWZParameterNumber, **options)
+        if not r["writable"] or "setting_key" in r:
+            # Read-only parameters, and existing sensors that later got a separate setting, stay sensors.
             options["entity_category"] = ENTITY_CATEGORY_DIAGNOSTIC
-            schema = sensor.sensor_schema(accuracy_decimals=1 if r["divisor"] == 10 else 0, **options)
-        result[cv.Optional(r["key"])] = schema
+            result[cv.Optional(r["key"])] = sensor.sensor_schema(accuracy_decimals=1 if r["divisor"] == 10 else 0, **options)
     return result
 
 CONFIG_SCHEMA = (
@@ -319,13 +319,14 @@ async def to_code(config):
     if "parameters_valid" in config:
         cg.add(var.set_parameters_valid(await binary_sensor.new_binary_sensor(config["parameters_valid"])))
     for r in PARAMETERS:
-        if r["legacy"] or r["key"] not in config:
+        if r["legacy"]:
             continue
-        if r["writable"]:
-            obj = await number.new_number(config[r["key"]], min_value=r["min"], max_value=r["max"], step=r["step"])
+        setting = r.get("setting_key", r["key"])
+        if r["writable"] and setting in config:
+            obj = await number.new_number(config[setting], min_value=r["min"], max_value=r["max"], step=r["step"])
             cg.add(obj.set_parent(var, r["id"]))
             cg.add(var.set_parameter_number(r["id"], obj))
-        else:
+        if (not r["writable"] or "setting_key" in r) and r["key"] in config:
             cg.add(var.set_parameter_sensor(r["id"], await sensor.new_sensor(config[r["key"]])))
     await cg.register_component(var, config)
     await uart.register_uart_device(var, config)

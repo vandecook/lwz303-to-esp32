@@ -84,7 +84,7 @@ bool LWZ2Component::request_parameter(uint8_t id, float value) {
   const auto r = parameter_layout_(*base);
   const float scaled = value * r.divisor;
   if (value < r.lower || value > r.upper || std::fabs(scaled - std::round(scaled)) > 0.001f ||
-      scaled < 0 || scaled > (r.length == 1 ? 255 : 65535)) {
+      !raw_fits_(r, scaled)) {
     publish_write_status_("rejected: parameter range or step"); return false;
   }
   write_parameter_ = id; write_value_ = value; write_command_ = r.command;
@@ -92,6 +92,11 @@ bool LWZ2Component::request_parameter(uint8_t id, float value) {
   publish_write_status_("pending: fresh parameter block read"); return true;
 }
 
+bool LWZ2Component::raw_fits_(const ParameterRule &r, float scaled) {
+  // Signed fields (P78) are sent as two's complement; the cast to uint16_t at write time wraps.
+  if (r.is_signed) return scaled >= (r.length == 1 ? -128 : -32768) && scaled <= (r.length == 1 ? 127 : 32767);
+  return scaled >= 0 && scaled <= (r.length == 1 ? 255 : 65535);
+}
 float LWZ2Component::shown_value_(uint8_t id) const {
   auto n = parameter_numbers_.find(id);
   if (n != parameter_numbers_.end()) return n->second->state;
@@ -137,7 +142,7 @@ bool LWZ2Component::stage_parameter(uint8_t id, float value) {
   const auto r = parameter_layout_(*base);
   const float scaled = value * r.divisor;
   if (value < lower || value > upper || std::fabs(scaled - std::round(scaled)) > 0.001f ||
-      scaled < 0 || scaled > (r.length == 1 ? 255 : 65535)) {
+      !raw_fits_(r, scaled)) {
     publish_write_status_("rejected: parameter range or step; change not staged"); return false;
   }
   if (!staged_.count(id)) staged_original_[id] = shown_value_(id);

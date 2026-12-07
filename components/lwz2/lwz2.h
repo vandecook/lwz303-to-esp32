@@ -330,6 +330,7 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   bool batch_next_();
   bool staged_in_block_(uint8_t command) const;
   float shown_value_(uint8_t id) const;
+  static bool raw_fits_(const ParameterRule &r, float scaled);
   void staged_publish_(uint8_t id, float value);
   void staged_republish_(uint8_t command);
   number::Number *setpoints_[4]{nullptr, nullptr, nullptr, nullptr};

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.1 - 2026-12-07
+
+- **P78 Bivalenzpunkt einstellbar.** Neues Einstellfeld „P78 Bivalenzpunkt einstellen“ (−10 bis 20 °C, Schritt 0,1) im Bereich „Programmierte Parameter“. Es merkt Änderungen wie alle Einstellfelder nur vor; geschrieben wird mit „Geänderte Parameter in LWZ schreiben“ (Block `06`, frisch lesen, ein SET, Rücklesen).
+- Negative Werte werden als Zweierkomplement geschrieben; die Bereichsprüfung kennt jetzt vorzeichenbehaftete Felder.
+- Der bisherige Sensor „P78 Bivalenzpunkt“ bleibt unverändert erhalten (Bestandssicherung); das Einstellfeld ist eine neue Entität.
+- Noch nicht am Gerät geprüft.
+
 ## 0.10.0 - 2026-12-07
 
 - Am 07.12.2026 vom Nutzer an der LWZ 303 SOL (FW 2.16) als funktionierend bestätigt.

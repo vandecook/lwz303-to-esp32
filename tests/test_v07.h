@@ -64,7 +64,7 @@ void v07_tests() {
       assert(t.tx.empty()); // Unit-level decisions themselves send no UART frames.
       writes++;
     }
-    assert(writes==31);
+    assert(writes==32);
   }
   {
     Params t; t.set_parameter_overview(true); t.set_device_model("SOL");
@@ -84,7 +84,8 @@ void v07_tests() {
     t.set_firmware("2.06");assert(std::isnan(water.state));
     t.set_writes_enabled(true);
     assert(!t.request_parameter(86,1) && !t.request_parameter(25,1));
-    assert(!t.request_parameter(78,1)); // Reading does not grant writing.
+    assert(!t.request_parameter(77,1)); // Reading does not grant writing.
+    assert(t.request_parameter(78,-5.0f)); // 0.10.1: signed P78 is writable (two's complement).
   }
   {
     // A held display must never make the complete parameter catalogue look fresh.
@@ -212,5 +213,5 @@ void v07_tests() {
     assert(t.parameter_due_[0]==due03);
     fake_millis=previous;  // Later fixtures assume an early boot clock.
   }
-  std::cout << "PASS v0.7: 31 parameter writers x4 layouts, retained fields, ranges, short reads, ACK loss/readback, model gates, polling and signed values\n";
+  std::cout << "PASS v0.7: 32 parameter writers x4 layouts, retained fields, ranges, short reads, ACK loss/readback, model gates, polling and signed values\n";
 }

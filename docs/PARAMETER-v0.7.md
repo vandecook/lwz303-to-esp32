@@ -6,7 +6,7 @@ Stand: 16.11.2026. Lokales Quellpaket für die LWZ303, Geräte-Firmware 2.16; ES
 
 Der Webserver hat einen eigenen Bereich **Programmierte Parameter**. Er zeigt gespeicherte LWZ-Einstellungen, getrennt von aktuellen Messwerten. Vorhandene Entitätsnamen, explizite IDs, Domänen, Gerätebezeichnungen und Aktivierungszustände bleiben gegenüber 0.6.2 unverändert. Die Zuordnung im Webserver wurde für vorhandene Parametereinstellungen geändert; dadurch entstehen keine neuen HA-Identitäten für diese Entitäten.
 
-Von den 32 zum Einstellen angeforderten Parametern sind **31 umgesetzt**: P1–P15, P19, P31, P32, P37–P42, P49, P54–P58 und P79. P86 bleibt offen, siehe unten. Alle im Katalog belegten nummerierten P-Felder werden lesend berücksichtigt; es wird keine lückenlose Folge bis P86 erfunden. Der Katalog umfasst 70 Felder, darunter zwei unterschiedliche P84-Zuordnungen der Referenz. Die tatsächliche Verfügbarkeit zusätzlicher Felder an Firmware 2.16 ist am Gerät zu prüfen.
+Von den 32 zum Einstellen angeforderten Parametern sind **31 umgesetzt**: P1–P15, P19, P31, P32, P37–P42, P49, P54–P58 und P79. Seit 0.10.1 ist zusätzlich P78 einstellbar. P86 bleibt offen, siehe unten. Alle im Katalog belegten nummerierten P-Felder werden lesend berücksichtigt; es wird keine lückenlose Folge bis P86 erfunden. Der Katalog umfasst 70 Felder, darunter zwei unterschiedliche P84-Zuordnungen der Referenz. Die tatsächliche Verfügbarkeit zusätzlicher Felder an Firmware 2.16 ist am Gerät zu prüfen.
 
 Bereits vorhandene Einstellfelder werden wiederverwendet. Wo bisher nur ein Sensor vorhanden war, bleibt dieser für bestehende Dashboards erhalten; ein zusätzliches Zahleneingabefeld ermöglicht nun das Einstellen. Insbesondere werden vorhandene Sensoren für Bereitschaftswerte und Luftmengen nicht in die Domäne `number` verschoben. Neue Eingaben sind nicht optimistisch: Der angezeigte Wert stammt aus der gelesenen Geräteantwort.
 
@@ -104,7 +104,7 @@ Die folgende Tabelle zeigt den Softwareumfang. Modellabhängige oder am Gerät n
 | P74 | Trockenheizen Temperaturanstieg | 10 | Lesen | – |  |
 | P75 | Passive Kuehlung Vorgabe | 01 | Lesen | – |  |
 | P77 | Aussentemperatur Filterzeit | 06 | Lesen | – | h |
-| P78 | Bivalenzpunkt | 06 | Lesen | – | °C |
+| P78 | Bivalenzpunkt | 06 | Einstellen (seit 0.10.1) | −10–20; Schritt 0,1 | °C |
 | P79 | Zusatzheizung Wartezeit Heizung | 06 | Einstellen | 0–60; Schritt 1 | min |
 | P80 | Solar Freigabe | 08 | Lesen | – |  |
 | P81 | Solar Ladung Temperaturdifferenz | 08 | Lesen | – |  |

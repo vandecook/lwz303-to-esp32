@@ -117,5 +117,32 @@ void staged_tests() {
     assert(t.staged_.empty() && p3.state == 20.0f);
     assert(t.tx.empty());
   }
-  std::cout << "PASS v0.10: staged parameter changes, multi-step edits, one SET per block, no-op blocks, failure handling, discard\n";
+  {
+    // 0.10.1: P78 Bivalenzpunkt is signed; negative values are staged and written as two's complement.
+    Staged t; text_sensor::TextSensor status; sensor::Sensor shown; LWZParameterNumber setting;
+    t.set_parameter_overview(true); t.set_firmware("2.16"); t.set_device_model("SOL");
+    t.set_write_status_text_sensor(&status);
+    t.set_parameter_sensor(78, &shown); setting.set_parent(&t, 78); t.set_parameter_number(78, &setting);
+    std::vector<uint8_t> b06(23, 0x10); b06[20] = 0xff; b06[21] = 0x9c;  // P78 -10.0
+    t.parse_frame_(0x06, frame(0x06, b06));
+    assert(shown.state == -10.0f && setting.state == -10.0f);
+    t.set_writes_enabled(true);
+    number::Number *n = &setting;
+    n->control(-10.5f);  // Below the FHEM range: rejected.
+    assert(t.staged_.empty());
+    n->control(-5.0f);
+    assert(t.staged_.size() == 1 && t.staged_summary() == "1 geaendert: P78=-5.0");
+    assert(t.commit_staged() && t.write_command_ == 0x06);
+    t.write_response_(frame(0x06, b06));
+    auto want06 = b06; want06[20] = 0xff; want06[21] = 0xce;  // -50 raw
+    assert(t.write_stage_ == Staged::WriteStage::SET && t.write_expected_ == want06);
+    t.write_response_(frame(0x06, {}));
+    t.write_response_(frame(0x06, want06));
+    assert(t.write_stage_ == Staged::WriteStage::NONE && t.staged_.empty());
+    assert(status.state.find("verified:") == 0);
+    t.parse_frame_(0x06, frame(0x06, want06));  // Next routine poll shows the device value.
+    assert(shown.state == -5.0f && setting.state == -5.0f);
+    assert(t.tx.empty());
+  }
+  std::cout << "PASS v0.10: staged parameter changes, multi-step edits, one SET per block, no-op blocks, failure handling, discard, signed P78\n";
 }

@@ -67,7 +67,7 @@ static constexpr ParameterRule PARAMETER_RULES[]{
   {74, 0x10, 7, 2, 10, 9, 9, false, false, false, 0.0f, 0.0f, 0.1f},
   {75, 0x01, 20, 2, 1, 22, 15, false, false, false, 0.0f, 1.0f, 1.0f},
   {77, 0x06, 18, 2, 1, 23, 23, false, false, false, 0.0f, 24.0f, 1.0f},
-  {78, 0x06, 20, 2, 10, 23, 23, true, false, false, -10.0f, 20.0f, 0.1f},
+  {78, 0x06, 20, 2, 10, 23, 23, true, true, false, -10.0f, 20.0f, 0.1f},
   {79, 0x06, 22, 1, 1, 23, 23, false, true, false, 0.0f, 60.0f, 1.0f},
   {80, 0x08, 0, 1, 1, 10, 10, false, false, true, 0.0f, 1.0f, 1.0f},
   {81, 0x08, 1, 2, 10, 10, 10, false, false, true, 0.0f, 0.0f, 0.1f},
