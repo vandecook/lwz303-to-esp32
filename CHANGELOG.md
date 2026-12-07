@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.10.0 - 2026-12-07 (lokales Quellpaket)
+## 0.10.0 - 2026-12-07
 
+- Am 07.12.2026 vom Nutzer an der LWZ 303 SOL (FW 2.16) als funktionierend bestätigt.
 - **Parameter gesammelt schreiben.** Einstellfelder (Sollwerte P1/P2/P4/P5, Lüfterstufen P7/P8, Heizkurve P13–P15 und alle Felder unter „Programmierte Parameter“) schreiben nicht mehr sofort. Eine Änderung wird nur vorgemerkt und im Feld angezeigt; mehrere Schritte und mehrere Parameter hintereinander sind möglich. Routineabfragen überschreiben vorgemerkte Werte nicht.
 - Neuer Button **„Geänderte Parameter in LWZ schreiben“**: schreibt nur die geänderten Parameter, gruppiert nach Block. Je Block: frisch lesen, alle vorgemerkten Felder dieses Blocks ersetzen, genau ein SET, unabhängiges Rücklesen. Hält die LWZ den Wert schon, wird kein SET gesendet. Bei Fehler stoppt der Vorgang; der betroffene Block zeigt wieder die Gerätewerte, die übrigen Änderungen bleiben vorgemerkt. Kein automatisches Wiederholen.
 - Neuer Button **„Geänderte Parameter verwerfen“** und Textsensor **„Ausstehende Parameteränderungen“** (z. B. `2 geaendert: P13=0.6, P14=3.0`).

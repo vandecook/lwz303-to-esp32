@@ -39,7 +39,7 @@ Die Bearbeitung der Wochenprogramme und die HA-Auswertungen bleiben geplant.
 | **0.9.0** | Abfrageplanung in drei Klassen: Betriebsdaten langsam/schnell ohne 10-s-Deckel, Parameter (Standard 60 min), Uhr alle 5 min. Lüfterdiagnose folgt dem Intervall. Älteste Fälligkeit zuerst. Buttons „Parameter/Messwerte jetzt aktualisieren“. | Lokal umgesetzt, Hosttests und ESP32-C3-Build erfolgreich. Gerätebeobachtung steht aus. |
 | **0.9.1** | Einstellung „Heizkurven-Abfrageintervall HK1“ heißt „Parameter-Abfrageintervall“ (genehmigte Ausnahme von der Bestandssicherung). | Lokal umgesetzt. |
 | **0.9.2** | Button „HK1 jetzt aktualisieren“ heißt „Heizungsparameter jetzt aktualisieren“ und liest nur Block `05` (genehmigte Ausnahme von der Bestandssicherung). | Lokal umgesetzt. |
-| **0.10.0** | Parameteränderungen vormerken und mit Button „Geänderte Parameter in LWZ schreiben“ gesammelt übertragen; nur geänderte Felder, ein SET je Block mit frischem Lesen und Rücklesen. | Lokal umgesetzt, Hosttests und ESP32-C3-Build erfolgreich. Gerätetest steht aus. |
+| **0.10.0** | Parameteränderungen vormerken und mit Button „Geänderte Parameter in LWZ schreiben“ gesammelt übertragen; nur geänderte Felder, ein SET je Block mit frischem Lesen und Rücklesen. | Umgesetzt und veröffentlicht. Schreiben am 07.12.2026 vom Nutzer am Gerät als funktionierend bestätigt. |
 | **0.xx** | Wochenprogramme in Home Assistant bearbeiten, validieren, dauerhaft in die LWZ schreiben und zurücklesen. | Geplant. |
 
 ## Offene Punkte (ohne Versionszuordnung)
