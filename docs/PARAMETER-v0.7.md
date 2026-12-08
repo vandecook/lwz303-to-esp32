@@ -23,7 +23,7 @@ Die zusätzliche Anzeige **Programmierte Parameter gueltig** ist wahr, wenn alle
 
 Die neuen Blöcke 03, 06, 07, 08, 0A, 0E und 10 werden gestaffelt nach dem Start und anschließend im Konfigurationsintervall gelesen. Block 08 wird ausschließlich bei gewähltem SOL-Modell abgefragt. Bestehende Abfragen 01, 05 und 17 werden wiederverwendet; zusätzliche Entitäten verursachen keine doppelten Abfragen. Statusabfragen und bestehende Kommunikationsabstände bleiben maßgeblich. Die bestehende manuelle Konfigurationsaktualisierung stößt auch die neuen Blöcke an.
 
-P25 wird ausschließlich für SOL ausgewertet. P84 ist in der FHEM-Referenz zweifach benannt: Warmwasserpuffer in 07 und Solar-Warmwassertemperatur in 08. Deshalb bleiben diese Felder getrennt und nur lesbar. Weitere Hysteresen P26–P28 sind Referenzfelder und kein Nachweis zusätzlicher Heizstufen. Die übrigen nur lesbaren Felder erhalten ebenfalls keine neue Schreibfreigabe. Insbesondere werden Trockenheizen, Solar- oder andere Programme durch diese Erweiterung nicht gestartet. Kühlungsstunden bleiben ausgeschlossen.
+P25 wird ausschließlich für SOL ausgewertet. P84 ist in der FHEM-Referenz zweifach benannt: Warmwasserpuffer in 07 und Solar-Warmwassertemperatur in 08. Laut Fachmann-Parameterliste ist die Solar-Warmwassertemperatur P83, siehe [Abgleich](FACHMANN-PARAMETERLISTE.md). Deshalb bleiben diese Felder getrennt und nur lesbar. Weitere Hysteresen P26–P28 sind Referenzfelder und kein Nachweis zusätzlicher Heizstufen. Die übrigen nur lesbaren Felder erhalten ebenfalls keine neue Schreibfreigabe. Insbesondere werden Trockenheizen, Solar- oder andere Programme durch diese Erweiterung nicht gestartet. Kühlungsstunden bleiben ausgeschlossen.
 
 ## Grenzen und Herkunft
 

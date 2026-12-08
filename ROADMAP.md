@@ -41,6 +41,7 @@ Die Bearbeitung der Wochenprogramme und die HA-Auswertungen bleiben geplant.
 | **0.9.2** | Button „HK1 jetzt aktualisieren“ heißt „Heizungsparameter jetzt aktualisieren“ und liest nur Block `05` (genehmigte Ausnahme von der Bestandssicherung). | Lokal umgesetzt. |
 | **0.10.0** | Parameteränderungen vormerken und mit Button „Geänderte Parameter in LWZ schreiben“ gesammelt übertragen; nur geänderte Felder, ein SET je Block mit frischem Lesen und Rücklesen. | Umgesetzt und veröffentlicht. Schreiben am 07.12.2026 vom Nutzer am Gerät als funktionierend bestätigt. |
 | **0.10.1** | P78 Bivalenzpunkt einstellbar (neues Einstellfeld, vorzeichenbehaftet −10 bis 20 °C, gesammeltes Schreiben). | Lokal umgesetzt; Gerätetest offen. |
+| **0.11** | P37–P42 (Zu-/Abluft Stufe 1–3): Obergrenze der Eingabe von 250 auf **230 m³/h** senken (Fachmann-Parameterliste S. 20, LWZ 303 i/SOL). Untergrenze bleibt 60, weil die Anlage 75 m³/h hält und unter der Herstellerangabe 80 liegt. Umsetzung in `stage_parameter` ([parameters.cpp](components/lwz2/parameters.cpp)) und bei den Einstellfeldern ([__init__.py](components/lwz2/__init__.py)); Katalog `parameters.json` bleibt unverändert. Einschränkung: Die Modellauswahl trennt 303 SOL und 403 SOL nicht, 403 SOL (Hersteller bis 280) kann dann über 230 nicht mehr setzen. [Abgleich](docs/FACHMANN-PARAMETERLISTE.md) | Vorgemerkt 08.12.2026; nicht umgesetzt. |
 | **0.xx** | Wochenprogramme in Home Assistant bearbeiten, validieren, dauerhaft in die LWZ schreiben und zurücklesen. | Geplant. |
 
 ## Offene Punkte (ohne Versionszuordnung)

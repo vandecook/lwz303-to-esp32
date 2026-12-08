@@ -20,7 +20,7 @@ P21–P25 sind Hysteresen in K. Die kW-Werte bezeichnen Leistungsniveaus der ele
 
 Heizung: Freigabe über P31. Warmwasser: eigene Einstellung der freigegebenen NE-Stufen; Solar hat bei ausreichendem Ertrag Vorrang vor Verdichter und elektrischer Nacherwärmung. Die Warmwasserregelung verwendet nicht einfach die Heiz-Hysteresentabelle P21–P25.
 
-Quelle: [Herstelleranleitung, Seiten 47, 48, 62, 70 und 71](https://www.stiebel-eltron.com/static/ste/docportal/manual/DM0000017729-nsm.pdf). Seiten 47 und 71 wurden auch visuell geprüft. Die vom Nutzer genannte ältere Fachmann-Anweisung, Seite 20 unten, bleibt ein zusätzlicher Quellenhinweis; ihre konkrete Ausgabe wurde nicht identifiziert. Die neu geprüfte Anleitung ist kein Nachweis identischer Protokollcodes für Firmware 2.16.
+Quelle: [Herstelleranleitung, Seiten 47, 48, 62, 70 und 71](https://www.stiebel-eltron.com/static/ste/docportal/manual/DM0000017729-nsm.pdf). Seiten 47 und 71 wurden auch visuell geprüft. Die vom Nutzer genannte ältere Fachmann-Anweisung ist seit 08.12.2026 identifiziert (`CAP 251918/34227/5/8160`, Stand 3/04). Ihre Fußnote auf Seite 20 unten bestätigt dieselbe Stufenzuordnung, siehe [Abgleich Fachmann-Parameterliste](FACHMANN-PARAMETERLISTE.md). Die neu geprüfte Anleitung ist kein Nachweis identischer Protokollcodes für Firmware 2.16.
 
 Die Schaltpläne zeigen bei i und SOL die elektrische Nacherwärmung E1 und deren DHC-Anschlüsse X17. Für Heizung und Warmwasser wird damit keine separate zweite elektrische Heizpatrone belegt. Die Zuordnung einzelner RS232-Bits zu Relais oder Widerstandszweigen fehlt im Schaltplan.
 
