@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.0 - 2026-12-08
+
+- **Neue Gruppen im Geräteweb.** 15 Bereiche nach Thema: Status, Fehlermeldungen, Änderungen schreiben, Heizung / Warmwasser / Lüftung jeweils „Ist / Soll“ und „Einstellungen“ (mit Parametern und Wochenprogrammen), Heizkurvenprofile, Statistik, Expertenparameter, Expertenwerte und Rohdaten, System und Diagnose, Abfrage und Datenqualität. Bisher hatten rund 90 Entitäten keine Gruppe und standen in den Standardblöcken des Frontends vor allen eigenen Gruppen. Jetzt hat jede Entität eine Gruppe. Entwurf und Zuordnung: [Webgruppen](docs/WEBGRUPPEN-ENTWURF.md).
+- Die Gruppen „Basis“, „Programmierte Parameter“ und „Wochenprogramme“ entfallen. Die Gruppe „Expert“ heißt jetzt „Expertenparameter“ und enthält nur noch selten benötigte P-Parameter.
+- **Erklärtexte.** Unter dem Namen von 144 Entitäten (alle Parameter, Einstellfelder, Schreib- und Abfrageeinstellungen sowie wichtige Status- und Diagnosewerte) steht eine graue Erklärzeile. Mit der Maus darüber erscheint ein ausführlicherer Text. Die Texte stehen in `web/entity-help.json` und kommen über `research/build_web_help.py` in das eingebettete Webbundle. Quellen: Fachmann-Parameterliste, Parameterkatalog, FHEM. Wo eine Bedeutung für 2.16 nicht belegt ist, sagt der Text das.
+- **WLAN-Sensoren.** Neu: „WLAN-Signal“ (`wifi_signal`) sowie „IP-Adresse“, „WLAN-SSID“ und „MAC-Adresse“ (`wifi_info`), jeweils Diagnose, am Listenende angehängt.
+- Home Assistant ist von den Gruppen und Texten nicht betroffen. Namen, IDs, Domänen, `disabled_by_default` und die Listenreihenfolge der bestehenden Entitäten bleiben unverändert.
+- Die Gruppen trägt `research/apply_web_groups_v0110.py` in alle vier YAMLs ein. Das Skript bricht ab, wenn eine Entität ohne Gruppe bleibt.
+- Noch nicht am Gerät geprüft. Lokal mit dem echten Webbundle und nachgebildeten Gerätedaten getestet (Desktop und Handybreite).
+
 ## 0.10.1 - 2026-12-07
 
 - **P78 Bivalenzpunkt einstellbar.** Neues Einstellfeld „P78 Bivalenzpunkt einstellen“ (−10 bis 20 °C, Schritt 0,1) im Bereich „Programmierte Parameter“. Es merkt Änderungen wie alle Einstellfelder nur vor; geschrieben wird mit „Geänderte Parameter in LWZ schreiben“ (Block `06`, frisch lesen, ein SET, Rücklesen).

@@ -43,7 +43,7 @@ class SelectionTest(unittest.TestCase):
             self.assertTrue(entry['optional'])
             self.assertEqual(configured[key]['accuracy_decimals'],1)
             self.assertTrue(configured[key]['disabled_by_default'])
-            self.assertEqual(configured[key]['web_server']['sorting_group_id'],'lwz_expert')
+            self.assertEqual(configured[key]['web_server']['sorting_group_id'],'lwz_raw')
             self.assertNotIn('unit_of_measurement',configured[key])
             self.assertEqual(entry['unit'],'')
         self.assertEqual({r['id'] for r in manifest['selection_overrides']},{'OUT032','OUT063','OUT064'})
@@ -65,23 +65,26 @@ class SelectionTest(unittest.TestCase):
             self.assertTrue(uptime['disabled_by_default'])
             readable=next(e for e in config['text_sensor'] if e.get('id')=='lwz_uptime_readable')
             self.assertIn('lwz_uptime_seconds',readable['lambda'])
-            for key,group in (('hc1_gradient','lwz_basic'),('hc1_low_end','lwz_basic'),('hc1_room_influence','lwz_expert')):
+            # v0.11.0: web groups by topic (docs/WEBGRUPPEN-ENTWURF.md); HA is not affected.
+            for key in ('hc1_gradient','hc1_low_end','hc1_room_influence'):
                 self.assertEqual(lwz[key]['mode'],'slider')
-                self.assertEqual(lwz[key]['web_server']['sorting_group_id'],'lwz_parameters')
-            for key in ('hc_stage','dhw_stage','hc_stage_text','dhw_stage_text'):
-                self.assertEqual(lwz[key]['web_server']['sorting_group_id'],'lwz_basic')
+                self.assertEqual(lwz[key]['web_server']['sorting_group_id'],'lwz_heating_config')
+            for key,group in (('hc_stage','lwz_raw'),('dhw_stage','lwz_raw'),('hc_stage_text','lwz_status'),('dhw_stage_text','lwz_status')):
+                self.assertEqual(lwz[key]['web_server']['sorting_group_id'],group)
                 self.assertNotIn('entity_category',lwz[key])
-            for key in ('s_global_booster_stage3','booster_stage2','booster_stage1',
-                        's_h_c1_hc_booster_stage','s_h_c1_hc_stage','s_d_h_w_dhw_booster_stage'):
-                self.assertEqual(lwz[key]['web_server']['sorting_group_id'],'lwz_expert')
+            for key,group in (('s_global_booster_stage3','lwz_status'),('booster_stage2','lwz_status'),('booster_stage1','lwz_status'),
+                              ('s_h_c1_hc_booster_stage','lwz_raw'),('s_h_c1_hc_stage','lwz_raw'),('s_d_h_w_dhw_booster_stage','lwz_dhw')):
+                self.assertEqual(lwz[key]['web_server']['sorting_group_id'],group)
                 self.assertEqual(lwz[key]['entity_category'],'diagnostic')
             self.assertNotIn('fan_interval',lwz)
             profile=next(e for e in config['select'] if e.get('id')=='lwz_firmware')
             self.assertIn('2.16',profile['options'])
-            self.assertEqual(config['esphome']['project']['version'],'0.10.1')
-            for key in ('heating_weekly_program_hc1', 'heating_weekly_program_hc2', 'dhw_weekly_program', 'fan_weekly_program_1',
-                        'fan_weekly_program_2', 'block_0B_fresh', 'block_0C_fresh', 'block_0D_fresh'):
-                self.assertEqual(lwz[key]['web_server']['sorting_group_id'], 'lwz_weekly_programs')
+            self.assertEqual(config['esphome']['project']['version'],'0.11.0')
+            for key,group in (('heating_weekly_program_hc1','lwz_heating_config'),('heating_weekly_program_hc2','lwz_heating_config'),
+                              ('dhw_weekly_program','lwz_dhw_config'),('fan_weekly_program_1','lwz_fan_config'),
+                              ('fan_weekly_program_2','lwz_fan_config'),('block_0B_fresh','lwz_communication'),
+                              ('block_0C_fresh','lwz_communication'),('block_0D_fresh','lwz_communication')):
+                self.assertEqual(lwz[key]['web_server']['sorting_group_id'], group)
             self.assertEqual(lwz['heating_weekly_program_hc2']['name'], 'Wochenprogramm Heizprogramm 2')
             self.assertEqual(config['external_components'][0]['source'],'github://vandecook/lwz303-to-esp32')
             for key in ('exhaust_fault','supply_fault','hc_stage','dhw_stage','clock_mode','fan_stage_day','fan_stage_night'):

@@ -11,7 +11,7 @@ esphome:
   friendly_name: ${device_name}
   project:
     name: vandecook.lwz303-to-esp32
-    version: "0.10.1"
+    version: "0.11.0"
   min_version: 2026.10.2
   on_boot:
     priority: -100
@@ -38,21 +38,51 @@ esp32:
       
 web_server:
   sorting_groups:
-    - id: lwz_weekly_programs
-      name: "Wochenprogramme"
-      sorting_weight: 17
-    - id: lwz_parameters
-      name: "Programmierte Parameter"
-      sorting_weight: 18
-    - id: lwz_basic
-      name: "Basis"
+    - id: lwz_status
+      name: "Status"
       sorting_weight: 10
+    - id: lwz_faults
+      name: "Fehlermeldungen"
+      sorting_weight: 11
+    - id: lwz_write
+      name: "Änderungen schreiben"
+      sorting_weight: 15
+    - id: lwz_heating
+      name: "Heizung Ist / Soll"
+      sorting_weight: 20
+    - id: lwz_heating_config
+      name: "Heizung Einstellungen"
+      sorting_weight: 21
     - id: lwz_profiles
       name: "Heizkurvenprofile"
-      sorting_weight: 15
+      sorting_weight: 22
+    - id: lwz_dhw
+      name: "Warmwasser Ist / Soll"
+      sorting_weight: 30
+    - id: lwz_dhw_config
+      name: "Warmwasser Einstellungen"
+      sorting_weight: 31
+    - id: lwz_fan
+      name: "Lüftung Ist / Soll"
+      sorting_weight: 40
+    - id: lwz_fan_config
+      name: "Lüftung Einstellungen"
+      sorting_weight: 41
+    - id: lwz_statistics
+      name: "Statistik"
+      sorting_weight: 50
     - id: lwz_expert
-      name: "Expert (in HA aktivierbar)"
-      sorting_weight: 20
+      name: "Expertenparameter"
+      sorting_weight: 80
+    - id: lwz_raw
+      name: "Expertenwerte und Rohdaten"
+      sorting_weight: 85
+    - id: lwz_system
+      name: "System und Diagnose"
+      sorting_weight: 90
+    - id: lwz_communication
+      name: "Abfrage und Datenqualität"
+      sorting_weight: 91
   port: 80
   version: 3
   local: false
@@ -123,282 +153,282 @@ lwz2:
   parameters_data_status:
     name: "Programmierte Parameter Datenstatus"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_communication
   parameters_valid:
     name: "Programmierte Parameter gueltig"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_communication
   parameter_p03:
     name: "P03 Raum-Sollwert Bereitschaft einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p06:
     name: "P06 Warmwasser Bereitschaft einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   parameter_p09:
     name: "P09 Luefterstufe Bereitschaft einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p10:
     name: "P10 Heizung Manuell Sollwert"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p11:
     name: "P11 Warmwasser Manuell Sollwert"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   parameter_p12:
     name: "P12 Luefterstufe Manuell"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p16:
     name: "P16 Heizkurve HK2 Gradient"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p17:
     name: "P17 Heizkurve HK2 Fusspunkt"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p18:
     name: "P18 Heizkurve HK2 Raumeinfluss"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p19:
     name: "P19 Vorlaufanteil HK1"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p20:
     name: "P20 Vorlaufanteil HK2"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p21:
     name: "P21 Hysterese Heizstufe 1"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p22:
     name: "P22 Hysterese Heizstufe 2"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p23:
     name: "P23 Hysterese Heizstufe 3"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p24:
     name: "P24 Hysterese Heizstufe 4"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p25:
     name: "P25 Hysterese Heizstufe 5 (SOL)"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p26:
     name: "P26 Weitere Hysterese 6"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p27:
     name: "P27 Weitere Hysterese 7"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p28:
     name: "P28 Weitere Hysterese 8"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p29:
     name: "P29 Hysterese Asymmetrie"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p30:
     name: "P30 Heizungsregelung Integralanteil"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p31:
     name: "P31 Maximale Zusatzheizstufen Heizung"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p32:
     name: "P32 Warmwasser Hysterese"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   parameter_p33:
     name: "P33 Zusatzheizung Wartezeit Warmwasser"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   parameter_p34:
     name: "P34 Warmwasser Zusatzheizung Temperaturgrenze"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   parameter_p35:
     name: "P35 Legionellenprogramm Intervall"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   parameter_p36:
     name: "P36 Warmwasser maximale Ladedauer"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   parameter_p37:
     name: "P37 Zuluft Stufe 1 einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p38:
     name: "P38 Zuluft Stufe 2 einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p39:
     name: "P39 Zuluft Stufe 3 einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p40:
     name: "P40 Abluft Stufe 1 einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p41:
     name: "P41 Abluft Stufe 2 einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p42:
     name: "P42 Abluft Stufe 3 einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p43:
     name: "P43 Lueftung Stufe 3 Zeitvorgabe"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p44:
     name: "P44 Lueftung Stufe 2 Zeitvorgabe"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p45:
     name: "P45 Lueftung Stufe 1 Zeitvorgabe"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p46:
     name: "P46 Lueftung Stufe 0 Zeitvorgabe"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p47:
     name: "P47 Verdichter Wiederanlaufverzoegerung"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p48:
     name: "P48 Hauptluefter Vorgabe"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   parameter_p49:
     name: "P49 Sommerbetrieb Temperatur"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p50:
     name: "P50 Sommerbetrieb Hysterese"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p54:
     name: "P54 Pumpenzyklen Minimum"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p55:
     name: "P55 Pumpenzyklen Maximum"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p56:
     name: "P56 Aussentemperatur maximale Pumpenzyklen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p57:
     name: "P57 Aussentemperatur minimale Pumpenzyklen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p58:
     name: "P58 Temperaturerfassung nach Pumpenstart sperren"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p59:
     name: "P59 Wiederanlauf vor Absenkende"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p70:
     name: "P70 Trockenheizen Startzustand"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p71:
     name: "P71 Trockenheizen Sockeltemperatur"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p72:
     name: "P72 Trockenheizen Maximaltemperatur"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p73:
     name: "P73 Trockenheizen Temperaturdauer"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p74:
     name: "P74 Trockenheizen Temperaturanstieg"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p75:
     name: "P75 Passive Kuehlung Vorgabe"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p77:
     name: "P77 Aussentemperatur Filterzeit"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p78:
     name: "P78 Bivalenzpunkt"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p78_setting:
     name: "P78 Bivalenzpunkt einstellen"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p79:
     name: "P79 Zusatzheizung Wartezeit Heizung"
     mode: box
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   parameter_p80:
     name: "P80 Solar Freigabe"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p81:
     name: "P81 Solar Ladung Temperaturdifferenz"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p82:
     name: "P82 Solar Verdichterstart Verzoegerung"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   parameter_p84:
     name: "P84 Warmwasserpuffer Freigabe"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   parameter_p84_solar:
     name: "P84 Solar Warmwassertemperatur"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_expert
   id: lwz303
   web_help: true
   uart_id: lwz_uart
@@ -413,414 +443,416 @@ lwz2:
   outside_temperature:
     name: "Außentemperatur"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_heating
   flow_temperature:
     name: "Vorlauftemperatur"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_heating
   return_temperature:
     name: "Rücklauftemperatur"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_heating
   hot_gas_temperature:
     name: "Heißgastemperatur"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   dhw_temperature:
     name: "Warmwasser-Isttemperatur"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_dhw
   evaporator_temperature:
     name: "Verdampfertemperatur"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   condenser_temperature:
     name: "Verflüssigertemperatur"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   s_global_mixer_open:
     name: "Mischer fährt auf (Statusbit)"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   s_global_mixer_closed:
     name: "Mischer fährt zu (Statusbit)"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   heat_pipe_valve:
     name: "Heat-Pipe-Ventil"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   diverter_valve:
     name: "Umschaltventil"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_status
   dhw_pump:
     name: "Warmwasserpumpe"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_status
   heating_circuit_pump:
     name: "Heizkreispumpe"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_status
   compressor:
     name: "Verdichter"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_status
+      sorting_weight: 2
   s_global_booster_stage3:
     name: "Zusatzheizung Stufe 3 (nur 2.06-Layout)"
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_status
     entity_category: diagnostic
   booster_stage2:
     name: "Zusatzheizung Stufe 2"
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_status
     entity_category: diagnostic
   booster_stage1:
     name: "Zusatzheizung Stufe 1"
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_status
     entity_category: diagnostic
   s_global_high_pressure_sensor:
     name: "Signal Hochdruck"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_faults
   s_global_low_pressure_sensor:
     name: "Signal Niederdruck"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_faults
   s_global_evaporator_ice_monitor:
     name: "Signal Vereisungsüberwachung"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_faults
   s_global_signal_anode:
     name: "Signal Anode"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_faults
   s_global_oven_fireplace:
     name: "Ofen- und Kamin-Signal"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   exhaust_fan_speed_percent:
     name: "Relative Drehzahl Abluft"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_fan
   supply_fan_speed_percent:
     name: "Relative Drehzahl Zuluft"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_fan
   main_fan_speed_percent:
     name: "Relative Drehzahl Hauptlüfter"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_fan
   s_global_outside_temp_filtered:
     name: "Außentemperatur gefiltert"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_heating
   inside_temperature:
     name: "Innentemperatur sGlobal"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_heating
   s_d_h_w_dhw_set_temp:
     name: "Warmwasser-Sollwert aktuell"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_dhw
   s_d_h_w_dhw_booster_stage:
     name: "Stufenwert Zusatzheizung Warmwasser"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_dhw
     entity_category: diagnostic
   s_d_h_w_pasteurisation_mode:
     name: "Pasteurisierungsmodus"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_dhw
   s_d_h_w_dhw_op_mode:
     name: "Warmwasser-Betriebszustand aus sDHW"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_dhw
   supply_fan_speed:
     name: "Ist-Drehzahl Zuluftventilator"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_fan
   exhaust_fan_speed:
     name: "Ist-Drehzahl Abluftventilator"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_fan
   supply_fan_speed_target:
     name: "Zuluft-Drehzahl-Sollwert, % laut Decoderkommentar"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_fan
   exhaust_fan_speed_target:
     name: "Abluft-Drehzahl-Sollwert"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_fan
   s_fan_supply_fan_speed200:
     name: "Zuluft Speed200-Kalibrierkennwert"
     disabled_by_default: true
     entity_category: diagnostic
     accuracy_decimals: 1
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   s_fan_exhaust_fan_speed200:
     name: "Abluft Speed200-Kalibrierkennwert"
     disabled_by_default: true
     entity_category: diagnostic
     accuracy_decimals: 1
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   s_h_c1_integral_heat:
     name: "Heizungs-Integral"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   s_h_c1_heat_set_temp:
     name: "Heizungs-Regeltemperatur Soll"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_heating
   s_h_c1_heat_temp:
     name: "Heizungs-Regeltemperatur Ist"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_heating
   s_h_c1_season_mode:
     name: "Heizbetrieb Sommer oder Winter"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_status
   s_h_c1_integral_switch:
     name: "HK1 Integralschalter"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   s_h_c1_hc_op_mode:
     name: "Heizkreis-Betriebszustand aus sHC1"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_heating
   s_h_c1_room_set_temp:
     name: "Raum-Sollwert aktuell"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_heating
   s_h_c1_on_hysteresis_no:
     name: "Nummer der Einschalthysterese"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   s_h_c1_off_hysteresis_no:
     name: "Nummer der Ausschalthysterese"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
   s_h_c1_hc_booster_stage:
     name: "HK1 Zusatzheizungsstufe"
     accuracy_decimals: 0
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
     entity_category: diagnostic
   s_h_c1_hc_stage:
     name: "HK1 Heizstufe (2.14j-Layout)"
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_raw
     entity_category: diagnostic
   s_h_c1_inside_temp:
     name: "Innentemperatur sHC1 (2.14j-Layout)"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_heating
   operating_hours_1:
     name: "Betriebsstunden-Zähler 1"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_statistics
   operating_hours_2:
     name: "Betriebsstunden-Zähler 2"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_statistics
   heating_hours:
     name: "Heizungsstunden"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_statistics
   dhw_hours:
     name: "Warmwasserstunden"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_statistics
   s_program_op_mode:
     name: "Programmbetriebsart"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_status
+      sorting_weight: 1
   s_program_prog_state_h_c:
     name: "Programmzustand Heizung"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_heating
   s_program_prog_state_d_h_w:
     name: "Programmzustand Warmwasser"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_dhw
   s_program_prog_state_f_a_n:
     name: "Programmzustand Lüftung"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_fan
   heating_weekly_program_hc1:
     name: "Wochenprogramm Heizkreis 1"
     web_server:
-      sorting_group_id: lwz_weekly_programs
+      sorting_group_id: lwz_heating_config
   heating_weekly_program_hc2:
     name: "Wochenprogramm Heizprogramm 2"
     web_server:
-      sorting_group_id: lwz_weekly_programs
+      sorting_group_id: lwz_heating_config
   dhw_weekly_program:
     name: "Wochenprogramm Warmwasser"
     web_server:
-      sorting_group_id: lwz_weekly_programs
+      sorting_group_id: lwz_dhw_config
   fan_weekly_program_1:
     name: "Wochenprogramm Lüftung 1"
     web_server:
-      sorting_group_id: lwz_weekly_programs
+      sorting_group_id: lwz_fan_config
   fan_weekly_program_2:
     name: "Wochenprogramm Lüftung 2"
     web_server:
-      sorting_group_id: lwz_weekly_programs
+      sorting_group_id: lwz_fan_config
   block_0B_fresh:
     name: "Wochenprogramm Heizung frisch"
     web_server:
-      sorting_group_id: lwz_weekly_programs
+      sorting_group_id: lwz_communication
   block_0C_fresh:
     name: "Wochenprogramm Warmwasser frisch"
     web_server:
-      sorting_group_id: lwz_weekly_programs
+      sorting_group_id: lwz_communication
   block_0D_fresh:
     name: "Wochenprogramm Lüftung frisch"
     web_server:
-      sorting_group_id: lwz_weekly_programs
+      sorting_group_id: lwz_communication
   s_timedate_weekday:
     name: "Geräteuhr Wochentag"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_system
   s_timedate_p_clock_hour:
     name: "Geräteuhr Stunde"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_system
   s_timedate_p_clock_minutes:
     name: "Geräteuhr Minute"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_system
   s_timedate_sec:
     name: "Geräteuhr Sekunde"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_system
   s_timedate_p_clock_year:
     name: "Geräteuhr Jahr (Rohwert)"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_system
   s_timedate_p_clock_month:
     name: "Geräteuhr Monat"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_system
   s_timedate_p_clock_day:
     name: "Geräteuhr Tag"
     disabled_by_default: true
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_system
   heating_day_setpoint:
     name: "Heizung Raum-Sollwert Tag"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   heating_night_setpoint:
     name: "Heizung Raum-Sollwert Nacht"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   p01-p12_p03_room_temp_standby:
     name: "Heizung Raum-Sollwert Bereitschaft"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   dhw_day_setpoint:
     name: "Warmwasser-Sollwert Tag"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   dhw_night_setpoint:
     name: "Warmwasser-Sollwert Nacht"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   p01-p12_p06_d_h_wset_temp_standby:
     name: "Warmwasser-Sollwert Bereitschaft"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   fan_stage_day:
     name: "Lüfterstufe Tag"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   fan_stage_night:
     name: "Lüfterstufe Nacht"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   p01-p12_p09_fan_stage_standby:
     name: "Lüfterstufe Bereitschaft"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   p01-p12_p10_h_c_temp_manual:
     name: "Heizung Sollwert manuell"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   p01-p12_p11_d_h_wset_temp_manual:
     name: "Warmwasser-Sollwert manuell"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_dhw_config
   p01-p12_p12_fan_stage_manual:
     name: "Lüfterstufe manuell"
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_fan_config
   profile_slot:
     name: "Profil Speicherplatz"
     web_server:
@@ -843,7 +875,7 @@ lwz2:
     name: "Profil Raumeinfluss (Entwurf)"
     mode: slider
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_profiles
   profile_selected:
     name: "Gespeichertes Profil und Editorstatus"
     web_server:
@@ -863,157 +895,269 @@ lwz2:
   profile_data_status:
     name: "Profil Datenstatus"
     web_server:
-      sorting_group_id: lwz_profiles
+      sorting_group_id: lwz_communication
   hc1_gradient:
     mode: slider
     name: "HK1 Heizkurve Gradient"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   hc1_low_end:
     mode: slider
     name: "HK1 Heizkurve Fußpunkt"
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   hc1_room_influence:
     name: "HK1 Raumeinfluss Heizen (P15)"
     mode: slider
     entity_category: config
     web_server:
-      sorting_group_id: lwz_parameters
+      sorting_group_id: lwz_heating_config
   defrost_evaporator_active:
     name: "Abtauen"
+    web_server:
+      sorting_group_id: lwz_status
+      sorting_weight: 3
   defrost_evaporator_valid:
     name: "Abtauzustand gueltig"
+    web_server:
+      sorting_group_id: lwz_communication
   defrost_evaporator_raw:
     name: "Abtauen F2 Rohcode"
+    web_server:
+      sorting_group_id: lwz_raw
   defrost_evaporator_status:
     name: "Abtauzustand"
+    web_server:
+      sorting_group_id: lwz_status
   defrost_evaporator_data_status:
     name: "Abtauen Datenstatus"
+    web_server:
+      sorting_group_id: lwz_communication
   defrost_request_comparison:
     name: "Abtauen Abgleich Betriebsanforderung"
+    web_server:
+      sorting_group_id: lwz_raw
   data_quality:
     name: "Datenqualitaet je Statusblock"
+    web_server:
+      sorting_group_id: lwz_communication
   compressor_purpose:
     name: "Verdichter Betriebszweck vorlaeufig"
+    web_server:
+      sorting_group_id: lwz_status
   compressor_purpose_data_status:
     name: "Verdichter Betriebszweck Datenstatus"
+    web_server:
+      sorting_group_id: lwz_communication
   compressor_purpose_valid:
     name: "Verdichter Betriebszweck gueltig"
+    web_server:
+      sorting_group_id: lwz_communication
   simultaneous_demand:
     name: "Gleichzeitiger Bedarf laut F2"
+    web_server:
+      sorting_group_id: lwz_status
   heat_request:
     name: "Betriebsanforderung F2 Rohcode"
+    web_server:
+      sorting_group_id: lwz_raw
   heat_request2:
     name: "Betriebsanforderung F2 Vergleichscode"
+    web_server:
+      sorting_group_id: lwz_raw
   block_FB_fresh:
     name: "Datenblock FB frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_F3_fresh:
     name: "Datenblock F3 frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_F4_fresh:
     name: "Datenblock F4 frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_E8_fresh:
     name: "Datenblock E8 frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_09_fresh:
     name: "Datenblock 09 frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_EE_fresh:
     name: "Datenblock EE frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_FC_fresh:
     name: "Datenblock FC frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_17_fresh:
     name: "Datenblock 17 frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_05_fresh:
     name: "Datenblock 05 frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_F2_fresh:
     name: "Datenblock F2 frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   block_F6_fresh:
     name: "Datenblock F6 frisch"
+    web_server:
+      sorting_group_id: lwz_communication
   communication_ok:
     name: "Kommunikation OK"
+    web_server:
+      sorting_group_id: lwz_communication
   communication_status:
     name: "Kommunikationszustand"
+    web_server:
+      sorting_group_id: lwz_communication
   last_error:
     name: "Letzter Kommunikationsfehler"
+    web_server:
+      sorting_group_id: lwz_communication
   successful_queries:
     name: "Erfolgreiche Abfragen"
+    web_server:
+      sorting_group_id: lwz_communication
   failed_queries:
     name: "Fehlgeschlagene Abfragen"
+    web_server:
+      sorting_group_id: lwz_communication
   timeouts:
     name: "Timeouts"
+    web_server:
+      sorting_group_id: lwz_communication
   retries:
     name: "Retries"
+    web_server:
+      sorting_group_id: lwz_communication
   last_success:
     name: "Letzter Erfolg seit Boot"
+    web_server:
+      sorting_group_id: lwz_communication
   config_updated:
     name: "HK1 aktualisiert seit Boot"
+    web_server:
+      sorting_group_id: lwz_communication
   firmware_version:
     name: "Abgefragte Firmware"
+    web_server:
+      sorting_group_id: lwz_system
   write_status:
     name: "Schreibstatus"
+    web_server:
+      sorting_group_id: lwz_write
+      sorting_weight: 5
     entity_category: diagnostic
 
   hc_stage:
     name: "Heizungsanforderung Rohcode"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_raw
   dhw_stage:
     name: "Warmwasseranforderung Rohcode"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_raw
   hc_stage_text:
     name: "Heizungsanforderung"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_status
   dhw_stage_text:
     name: "Warmwasseranforderung"
     web_server:
-      sorting_group_id: lwz_basic
+      sorting_group_id: lwz_status
   fan_stage_diagnostics:
     name: "Luefterstufe Datenbasis"
     entity_category: diagnostic
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_communication
   current_fan_stage:
     name: "Aktuelle Luefterstufe"
+    web_server:
+      sorting_group_id: lwz_fan
   fan_run_reason:
     name: "Lueftung Laufgrund"
+    web_server:
+      sorting_group_id: lwz_fan
   exhaust_fault:
     name: "F5 Abluft lokal erkannt"
+    web_server:
+      sorting_group_id: lwz_faults
+      sorting_weight: 1
   supply_fault:
     name: "F6 Zuluft lokal erkannt"
+    web_server:
+      sorting_group_id: lwz_faults
+      sorting_weight: 2
   exhaust_status:
     name: "Abluft Zustand"
+    web_server:
+      sorting_group_id: lwz_faults
   supply_status:
     name: "Zuluft Zustand"
+    web_server:
+      sorting_group_id: lwz_faults
   exhaust_data_status:
     name: "Abluft aktuelle Datenbewertung"
+    web_server:
+      sorting_group_id: lwz_communication
   supply_data_status:
     name: "Zuluft aktuelle Datenbewertung"
+    web_server:
+      sorting_group_id: lwz_communication
   exhaust_fault_count:
     name: "Abluft Fehleranzahl"
+    web_server:
+      sorting_group_id: lwz_faults
   supply_fault_count:
     name: "Zuluft Fehleranzahl"
+    web_server:
+      sorting_group_id: lwz_faults
   exhaust_fault_begin:
     name: "Abluft letzter Fehlerbeginn"
+    web_server:
+      sorting_group_id: lwz_faults
   exhaust_fault_end:
     name: "Abluft letztes Fehlerende"
+    web_server:
+      sorting_group_id: lwz_faults
   supply_fault_begin:
     name: "Zuluft letzter Fehlerbeginn"
+    web_server:
+      sorting_group_id: lwz_faults
   supply_fault_end:
     name: "Zuluft letztes Fehlerende"
+    web_server:
+      sorting_group_id: lwz_faults
   fault_reset_reason:
     name: "Letzte Luefterfehler-Ruecksetzung"
+    web_server:
+      sorting_group_id: lwz_faults
   persistence_status:
     name: "Diagnose Speicherstatus"
+    web_server:
+      sorting_group_id: lwz_system
   lwz_error_memory:
     name: "Fehlerhistorie Rohwerte"
+    web_server:
+      sorting_group_id: lwz_faults
   clock_mode:
     name: "Uhr Winterzeit Sommerzeit"
+    web_server:
+      sorting_group_id: lwz_system
 
 select:
   - platform: template
     id: lwz_device_model
     name: "Geraetemodell"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: config
     optimistic: true
     restore_value: true
@@ -1025,6 +1169,8 @@ select:
   - platform: template
     id: lwz_speed_source
     name: "Luefterdiagnose Drehzahlquelle"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: config
     optimistic: true
     restore_value: true
@@ -1035,6 +1181,8 @@ select:
   - platform: template
     id: hc1_decoder_layout
     name: "HK1 Decoderlayout"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: config
     optimistic: true
     restore_value: true
@@ -1045,6 +1193,8 @@ select:
 
   - platform: template
     name: "Firmwareprofil"
+    web_server:
+      sorting_group_id: lwz_system
     id: lwz_firmware
     entity_category: config
     optimistic: true
@@ -1058,6 +1208,8 @@ number:
   - platform: template
     id: normal_interval
     name: "Statusabfrage Standardintervall"
+    web_server:
+      sorting_group_id: lwz_communication
     entity_category: config
     unit_of_measurement: s
     min_value: 5
@@ -1072,6 +1224,8 @@ number:
   - platform: template
     id: dynamic_interval
     name: "Statusabfrage Schnellintervall"
+    web_server:
+      sorting_group_id: lwz_communication
     entity_category: config
     unit_of_measurement: s
     min_value: 5
@@ -1086,6 +1240,8 @@ number:
   - platform: template
     id: config_interval
     name: "Parameter-Abfrageintervall"
+    web_server:
+      sorting_group_id: lwz_communication
     entity_category: config
     unit_of_measurement: min
     min_value: 1
@@ -1102,6 +1258,9 @@ switch:
   - platform: template
     id: lwz_write_permission
     name: "Schreibfreigabe"
+    web_server:
+      sorting_group_id: lwz_write
+      sorting_weight: 1
     entity_category: config
     optimistic: true
     restore_mode: ALWAYS_OFF
@@ -1113,6 +1272,8 @@ switch:
   - platform: template
     id: dynamic_enabled
     name: "Beschleunigte Statusabfrage"
+    web_server:
+      sorting_group_id: lwz_communication
     entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
@@ -1123,6 +1284,8 @@ switch:
   - platform: template
     id: trigger_compressor
     name: "Schnellabfrage bei Verdichterbetrieb"
+    web_server:
+      sorting_group_id: lwz_communication
     entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
@@ -1133,6 +1296,8 @@ switch:
   - platform: template
     id: trigger_heating
     name: "Schnellabfrage bei Heizbetrieb"
+    web_server:
+      sorting_group_id: lwz_communication
     entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
@@ -1143,6 +1308,8 @@ switch:
   - platform: template
     id: trigger_dhw
     name: "Schnellabfrage bei Warmwasserbereitung"
+    web_server:
+      sorting_group_id: lwz_communication
     entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
@@ -1154,6 +1321,8 @@ switch:
   - platform: template
     id: restart_confirm
     name: "ESP32 Neustart bestätigen (30s)"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: config
     optimistic: true
     restore_mode: ALWAYS_OFF
@@ -1213,52 +1382,72 @@ button:
   - platform: template
     id: lwz_query_firmware
     name: "Firmware jetzt abfragen"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: diagnostic
     on_press:
       - lambda: id(lwz303).refresh_firmware();
   - platform: template
     id: lwz_reset_fan_faults
     name: "Luefterfehler nach LWZ-Neustart zuruecksetzen"
+    web_server:
+      sorting_group_id: lwz_faults
     entity_category: diagnostic
     on_press:
       - lambda: id(lwz303).reset_fan_faults();
   - platform: template
     name: "Unklare Uhrzeit als Winterzeit bestaetigen"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: config
     on_press:
       - lambda: id(lwz303).confirm_clock_mode(false);
   - platform: template
     name: "Unklare Uhrzeit als Sommerzeit bestaetigen"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: config
     on_press:
       - lambda: id(lwz303).confirm_clock_mode(true);
   - platform: template
     name: "Uhr Stunde +1 korrigieren"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: config
     on_press:
       - lambda: id(lwz303).request_clock_shift(1);
   - platform: template
     name: "Uhr Stunde -1 korrigieren"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: config
     on_press:
       - lambda: id(lwz303).request_clock_shift(-1);
 
   - platform: template
     name: "Heizungsparameter jetzt aktualisieren"
+    web_server:
+      sorting_group_id: lwz_communication
     on_press:
       - lambda: id(lwz303).refresh_config();
   - platform: template
     name: "Kommunikationszähler zurücksetzen"
+    web_server:
+      sorting_group_id: lwz_communication
     entity_category: diagnostic
     on_press:
       - lambda: id(lwz303).reset_counters();
   - platform: template
     name: "RS232 neu initialisieren"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: diagnostic
     on_press:
       - lambda: id(lwz303).reinitialize();
   - platform: template
     name: "ESP32 neu starten"
+    web_server:
+      sorting_group_id: lwz_system
     entity_category: diagnostic
     on_press:
       - if:
@@ -1271,18 +1460,28 @@ button:
             - logger.log: "Neustart zuerst mit dem Bestätigungsschalter freigeben"
   - platform: template
     name: "Parameter jetzt aktualisieren"
+    web_server:
+      sorting_group_id: lwz_communication
     on_press:
       - lambda: id(lwz303).refresh_parameters();
   - platform: template
     name: "Messwerte jetzt aktualisieren"
+    web_server:
+      sorting_group_id: lwz_communication
     on_press:
       - lambda: id(lwz303).refresh_measurements();
   - platform: template
     name: "Geänderte Parameter in LWZ schreiben"
+    web_server:
+      sorting_group_id: lwz_write
+      sorting_weight: 3
     on_press:
       - lambda: id(lwz303).commit_staged();
   - platform: template
     name: "Geänderte Parameter verwerfen"
+    web_server:
+      sorting_group_id: lwz_write
+      sorting_weight: 4
     on_press:
       - lambda: id(lwz303).discard_staged();
 
@@ -1293,14 +1492,22 @@ sensor:
     entity_category: diagnostic
     disabled_by_default: true
     web_server:
-      sorting_group_id: lwz_expert
+      sorting_group_id: lwz_system
     update_interval: 10s
   - platform: template
     name: "Aktives Status-Abfrageintervall"
+    web_server:
+      sorting_group_id: lwz_communication
     unit_of_measurement: s
     accuracy_decimals: 0
     update_interval: 5s
     lambda: return id(lwz303).effective_interval() / 1000.0f;
+  - platform: wifi_signal
+    name: "WLAN-Signal"
+    web_server:
+      sorting_group_id: lwz_system
+    entity_category: diagnostic
+    update_interval: 60s
 
 time:
   - platform: sntp
@@ -1310,6 +1517,8 @@ time:
 text_sensor:
   - platform: template
     name: "ESP32 Laufzeit"
+    web_server:
+      sorting_group_id: lwz_system
     id: lwz_uptime_readable
     entity_category: diagnostic
     update_interval: 10s
@@ -1326,6 +1535,8 @@ text_sensor:
       return {text};
   - platform: template
     name: "ESP32 Uhrzeit"
+    web_server:
+      sorting_group_id: lwz_system
     update_interval: 10s
     lambda: |-
       auto now = id(local_time).now();
@@ -1333,20 +1544,47 @@ text_sensor:
       return now.strftime("%Y-%m-%d %H:%M:%S %Z");
   - platform: template
     name: "Projektversion"
+    web_server:
+      sorting_group_id: lwz_system
     # From esphome.project.version; published at boot and hourly.
     update_interval: 60min
     lambda: return {ESPHOME_PROJECT_VERSION};
   - platform: version
     name: "ESPHome-Version"
+    web_server:
+      sorting_group_id: lwz_system
   - platform: template
     name: "Status-Abfrageintervall Grund"
+    web_server:
+      sorting_group_id: lwz_communication
     update_interval: 5s
     lambda: return id(lwz303).effective_interval_reason();
   - platform: template
     name: "Manuelle Aktualisierung"
+    web_server:
+      sorting_group_id: lwz_communication
     update_interval: 2s
     lambda: return id(lwz303).manual_refresh_status();
   - platform: template
     name: "Ausstehende Parameteränderungen"
+    web_server:
+      sorting_group_id: lwz_write
+      sorting_weight: 2
     update_interval: 1s
     lambda: return id(lwz303).staged_summary();
+  - platform: wifi_info
+    ip_address:
+      name: "IP-Adresse"
+      web_server:
+        sorting_group_id: lwz_system
+      entity_category: diagnostic
+    ssid:
+      name: "WLAN-SSID"
+      web_server:
+        sorting_group_id: lwz_system
+      entity_category: diagnostic
+    mac_address:
+      name: "MAC-Adresse"
+      web_server:
+        sorting_group_id: lwz_system
+      entity_category: diagnostic

@@ -61,10 +61,15 @@
         </tbody>
       </table>
       <p>Die einzelnen Frische-Anzeigen gibt es für FB, F3, F4, E8, 09, EE, FC, 17,
-      05, F2 und F6. Die Wochenprogramme haben eigene Frische-Anzeigen im gleichnamigen Bereich. 01 und FD sind ergänzende Abfragen.</p>
-      <p><strong>Programmierte Parameter:</strong> Der eigene Bereich zeigt gespeicherte Einstellungen.
-      Bestehende Entitätsnamen bleiben erhalten. Einstellfelder schreiben erst bei manueller Bedienung
-      mit eingeschalteter Schreibfreigabe. Erfolg wird durch erneutes Lesen geprüft.
+      05, F2 und F6, für die Wochenprogramme zusätzlich 0B, 0C und 0D. Alle stehen im Bereich
+      „Abfrage und Datenqualität“. 01 und FD sind ergänzende Abfragen.</p>
+      <p><strong>Einstellungen:</strong> Heizung, Warmwasser und Lüftung haben je einen Bereich „Ist / Soll“
+      und einen Bereich „Einstellungen“ mit den zugehörigen Parametern und Wochenprogrammen. Selten benötigte
+      Parameter stehen unter „Expertenparameter“. Die graue Zeile unter einem Namen erklärt den Wert,
+      mit der Maus darüber erscheint ein ausführlicherer Text.
+      Bestehende Entitätsnamen bleiben erhalten. Einstellfelder merken Änderungen vor; geschrieben wird erst
+      mit „Geänderte Parameter in LWZ schreiben“ im Bereich „Änderungen schreiben“ und eingeschalteter
+      Schreibfreigabe. Erfolg wird durch erneutes Lesen geprüft.
       Vorhandene reine Sensoren bleiben für bestehende Dashboards erhalten; neue Eingabefelder sind zusätzlich vorhanden.
       Die Anzeige „Programmierte Parameter gueltig“ bewertet die Datenfrische der unterstützten Parameter.
       Bei Kommunikationslücken bleiben die letzten Werte sichtbar. P86 ist für das 2.x-Protokoll noch nicht belegt und nicht einstellbar.</p>

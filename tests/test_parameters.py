@@ -51,7 +51,7 @@ class ParameterTest(unittest.TestCase):
             self.assertIn('parameters_valid',component)
             for r in rows:
                 self.assertIn(r['key'],component)
-                self.assertEqual(component[r['key']]['web_server']['sorting_group_id'],'lwz_parameters')
+                self.assertIn(component[r['key']]['web_server']['sorting_group_id'],{'lwz_heating_config','lwz_dhw_config','lwz_fan_config','lwz_expert'})
             self.assertNotIn('parameter_p86',component)
             self.assertNotIn('cooling_hours',component)
             names=[entry['name'] for entry in component.values() if isinstance(entry,dict) and 'name' in entry]

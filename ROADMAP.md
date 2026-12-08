@@ -8,7 +8,7 @@ Stand: **25.11.2026**. Geräte-Firmware laut Nutzer: **2.16**. Die Einstellungen
 
 **Praxisstand 13.11.2026:** Laut Nutzer sind die bisherigen Funktionen soweit getestet; das System läuft. Ältere Hinweise auf offene Geräteprüfungen unten dokumentieren den damaligen Prüfstand und sind keine neue pauschale Testsperre. Die Rückmeldung bestätigt keine Einzelprüfung aller Modelle und Sonderfälle.
 
-**Aktueller Stand:** v0.10.1 macht P78 Bivalenzpunkt einstellbar. v0.10.0 merkt Parameteränderungen vor und schreibt sie per Button gesammelt (nur geänderte Felder, ein SET je Block). v0.9.0 ordnet die Abfragen in drei Klassen: Betriebsdaten im langsamen oder schnellen Intervall ohne 10-Sekunden-Grenze, Parameter im einstellbaren Intervall (Startwert 60 Minuten) und die LWZ-Uhr alle 5 Minuten. Buttons lesen Parameter oder Messwerte bei Bedarf sofort. v0.8.2 berücksichtigt P59 „Wiederanlauf vor Absenkende“ in der Lüfterdiagnose, v0.8.1 zeigt das zweite Heizzeitfenster (HP2). Das Auslesen der Wochenprogramme hat der Nutzer am 24.11.2026 bestätigt, die programmierten Parameter kommen aus v0.7.0. Offene Punkte sind unter [Offene Punkte](#offene-punkte-ohne-versionszuordnung) gesammelt. Die Abtau-Integration aus 0.6.2 ist vom Nutzer am 16.11.2026 als funktionierend bestätigt. [Prüfstand v0.9.0](docs/VALIDATION-v0.9.md), [Wochenprogramme](docs/VALIDATION-v0.8.md), [Parameterkatalog](docs/PARAMETER-v0.7.md)
+**Aktueller Stand:** v0.11.0 gliedert das Geräteweb in 15 Themenbereiche, zeigt Erklärtexte unter den Parametern und ergänzt WLAN-Sensoren. v0.10.1 macht P78 Bivalenzpunkt einstellbar. v0.10.0 merkt Parameteränderungen vor und schreibt sie per Button gesammelt (nur geänderte Felder, ein SET je Block). v0.9.0 ordnet die Abfragen in drei Klassen: Betriebsdaten im langsamen oder schnellen Intervall ohne 10-Sekunden-Grenze, Parameter im einstellbaren Intervall (Startwert 60 Minuten) und die LWZ-Uhr alle 5 Minuten. Buttons lesen Parameter oder Messwerte bei Bedarf sofort. v0.8.2 berücksichtigt P59 „Wiederanlauf vor Absenkende“ in der Lüfterdiagnose, v0.8.1 zeigt das zweite Heizzeitfenster (HP2). Das Auslesen der Wochenprogramme hat der Nutzer am 24.11.2026 bestätigt, die programmierten Parameter kommen aus v0.7.0. Offene Punkte sind unter [Offene Punkte](#offene-punkte-ohne-versionszuordnung) gesammelt. Die Abtau-Integration aus 0.6.2 ist vom Nutzer am 16.11.2026 als funktionierend bestätigt. [Prüfstand v0.9.0](docs/VALIDATION-v0.9.md), [Wochenprogramme](docs/VALIDATION-v0.8.md), [Parameterkatalog](docs/PARAMETER-v0.7.md)
 
 Die Bearbeitung der Wochenprogramme und die HA-Auswertungen bleiben geplant.
 
@@ -41,6 +41,7 @@ Die Bearbeitung der Wochenprogramme und die HA-Auswertungen bleiben geplant.
 | **0.9.2** | Button „HK1 jetzt aktualisieren“ heißt „Heizungsparameter jetzt aktualisieren“ und liest nur Block `05` (genehmigte Ausnahme von der Bestandssicherung). | Lokal umgesetzt. |
 | **0.10.0** | Parameteränderungen vormerken und mit Button „Geänderte Parameter in LWZ schreiben“ gesammelt übertragen; nur geänderte Felder, ein SET je Block mit frischem Lesen und Rücklesen. | Umgesetzt und veröffentlicht. Schreiben am 07.12.2026 vom Nutzer am Gerät als funktionierend bestätigt. |
 | **0.10.1** | P78 Bivalenzpunkt einstellbar (neues Einstellfeld, vorzeichenbehaftet −10 bis 20 °C, gesammeltes Schreiben). | Lokal umgesetzt; Gerätetest offen. |
+| **0.11.0** | Geräteweb nach Themen gegliedert (15 Gruppen, jede Entität zugeordnet), graue Erklärzeile und Tooltip je Parameter aus `web/entity-help.json`, WLAN-Signal/IP/SSID/MAC. HA unverändert. [Webgruppen](docs/WEBGRUPPEN-ENTWURF.md) | Lokal umgesetzt; am Gerät noch nicht geprüft. |
 | **0.11** | P37–P42 (Zu-/Abluft Stufe 1–3): Obergrenze der Eingabe von 250 auf **230 m³/h** senken (Fachmann-Parameterliste S. 20, LWZ 303 i/SOL). Untergrenze bleibt 60, weil die Anlage 75 m³/h hält und unter der Herstellerangabe 80 liegt. Umsetzung in `stage_parameter` ([parameters.cpp](components/lwz2/parameters.cpp)) und bei den Einstellfeldern ([__init__.py](components/lwz2/__init__.py)); Katalog `parameters.json` bleibt unverändert. Einschränkung: Die Modellauswahl trennt 303 SOL und 403 SOL nicht, 403 SOL (Hersteller bis 280) kann dann über 230 nicht mehr setzen. [Abgleich](docs/FACHMANN-PARAMETERLISTE.md) | Vorgemerkt 08.12.2026; nicht umgesetzt. |
 | **0.xx** | Wochenprogramme in Home Assistant bearbeiten, validieren, dauerhaft in die LWZ schreiben und zurücklesen. | Geplant. |
 
@@ -67,8 +68,13 @@ Stand 25.11.2026. Die Punkte sind gesammelt, aber bewusst noch keiner Version zu
 - **P86:** Kein belegter 2.x-Zugriff. `0A05A3` aus einer neueren Protokollgeneration wird ohne Nachweis nicht verwendet.
 - **Betriebsdaten:** Belegte Quellen für einen echten Verdichterstartzähler und Zusatzheizungsstunden bestimmen.
 - **Plausibilitätsprüfungen:** Geprüfte Sensoren, Grenzen, Änderungsraten und Mindestdauern festlegen.
+- **Sperrzeiten (aus dem Webgruppen-Entwurf):** `sDHW.compBlockTime`, `sDHW.heatBlockTime` und `sHC1.blockTimeAfterCompStart` stehen in der Auswahl auf „Später“, weil die Einheit nicht belegt ist. Für die Gruppe „Status“ vorgesehen.
+- **Störung im Klartext:** Das Fehler-Bitfeld aus `F6` (heute „Fehlerhistorie Rohwerte“) über die FHEM-Fehlertabelle F01–F52 als „Störung aktiv“ und Fehlertext anzeigen. Die Fehlerhistorie mit Code, Uhrzeit und Datum bräuchte eine neue Abfrage von Block `D1` (FHEM `D1last206`).
+- **Nicht verfügbar:** Fortluft- und Außenlufttemperatur sowie Wärmemengen liefert die LWZ 303 mit Firmware 2.x nicht.
 
 **Funktionen**
+
+- **Geräteweb:** Erklärtexte bei Bedarf auf weitere Status- und Diagnosewerte ausweiten; heute 144 Texte. Die Stundenzähler sind wie bisher standardmäßig ausgeblendet; die Gruppe „Statistik“ erscheint deshalb erst über „Show All“.
 
 - **Manuelles Aktualisieren per Button:** in v0.9.0 umgesetzt („Parameter jetzt aktualisieren“, „Messwerte jetzt aktualisieren“, Status „Manuelle Aktualisierung“).
 - **Wochenprogramme bearbeiten und schreiben:** Umfang siehe [v0.xx](#v0xx---alle-wochenprogramme-lesen-und-schreiben).
