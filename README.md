@@ -1,4 +1,4 @@
-# LWZ303 to ESP32 – v0.11.0
+# LWZ303 to ESP32 – v0.11.1
 
 ## Zweck des Projekts
 
@@ -24,6 +24,8 @@ Die Implementierung nutzt Informationen aus dem Projekt von **Robert Penz** sowi
 - [FHEM: 00_THZ.pm, verwendete Referenzrevision](https://github.com/mhop/fhem-mirror/blob/0178ba5567d8b203db51215d29406454f1c7d001/fhem/FHEM/00_THZ.pm) – Decoder, Datenfelder, Skalierungen und Schreibverfahren. Eine unveränderte Kopie mit Lizenz und Herkunftsnachweis ist als [Dokumentationsreferenz](docs/references/README.md) im Paket enthalten.
 
 ## Aktueller Funktionsstand
+
+**v0.11.1:** Die Luftmengen P37–P42 (Zu- und Abluft Stufe 1–3) lassen sich nur noch bis 230 m³/h einstellen, die Herstellergrenze der LWZ 303. Die Untergrenze bleibt 60 m³/h.
 
 **v0.11.0:** Das Geräteweb ist nach Themen gegliedert (Status, Fehlermeldungen, Heizung / Warmwasser / Lüftung je „Ist / Soll“ und „Einstellungen“, Statistik, Experte, System). Unter jedem Parameter steht eine graue Erklärzeile, mit der Maus darüber ein ausführlicherer Text. Neu sind WLAN-Signal, IP-Adresse, SSID und MAC. Home Assistant ist von Gruppen und Texten nicht betroffen. [Webgruppen](docs/WEBGRUPPEN-ENTWURF.md)
 

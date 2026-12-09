@@ -79,7 +79,7 @@ class SelectionTest(unittest.TestCase):
             self.assertNotIn('fan_interval',lwz)
             profile=next(e for e in config['select'] if e.get('id')=='lwz_firmware')
             self.assertIn('2.16',profile['options'])
-            self.assertEqual(config['esphome']['project']['version'],'0.11.0')
+            self.assertEqual(config['esphome']['project']['version'],'0.11.1')
             for key,group in (('heating_weekly_program_hc1','lwz_heating_config'),('heating_weekly_program_hc2','lwz_heating_config'),
                               ('dhw_weekly_program','lwz_dhw_config'),('fan_weekly_program_1','lwz_fan_config'),
                               ('fan_weekly_program_2','lwz_fan_config'),('block_0B_fresh','lwz_communication'),

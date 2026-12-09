@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1 - 2026-12-09
+
+- **P37–P42 (Zu- und Abluft Stufe 1–3) höchstens 230 m³/h.** Die Obergrenze der Eingabe sinkt von 250 auf 230 m³/h, die Herstellerangabe für LWZ 303 i/SOL laut Fachmann-Parameterliste. Die Untergrenze bleibt 60 m³/h: Die Herstellerangabe 80 würde die an der Anlage eingestellten 75 m³/h für P37/P40 sperren. [Abgleich](docs/FACHMANN-PARAMETERLISTE.md)
+- Geändert in Parameterkatalog, Bereichsprüfung beim Vormerken (`stage_parameter`), Einstellfeldern und Erklärtexten. Entitäten unverändert.
+- Noch nicht am Gerät geprüft.
+
 ## 0.11.0 - 2026-12-08
 
 - **Neue Gruppen im Geräteweb.** 15 Bereiche nach Thema: Status, Fehlermeldungen, Änderungen schreiben, Heizung / Warmwasser / Lüftung jeweils „Ist / Soll“ und „Einstellungen“ (mit Parametern und Wochenprogrammen), Heizkurvenprofile, Statistik, Expertenparameter, Expertenwerte und Rohdaten, System und Diagnose, Abfrage und Datenqualität. Bisher hatten rund 90 Entitäten keine Gruppe und standen in den Standardblöcken des Frontends vor allen eigenen Gruppen. Jetzt hat jede Entität eine Gruppe. Entwurf und Zuordnung: [Webgruppen](docs/WEBGRUPPEN-ENTWURF.md).

@@ -30,7 +30,7 @@ Nur Unterschiede zwischen Katalog (FHEM) bzw. enger UI und Fachmann-Liste. Alle 
 | P14 | 0–20 K | 0–20 | 0–5 | UI bewusst enger |
 | P17 | 0–20 K | 0–10 | nur lesen | Katalog zu eng, nur Anzeige betroffen |
 | P30 | 1–999 Kmin | 10–999 | nur lesen | Katalog-Untergrenze weicht ab |
-| P37–P42 | 80–230 m³/h (303 i/SOL), 110–280 (403 SOL) | 60–250 | 60–250 | **Eingabe für LWZ 303 erlaubt 60–79 und 231–250**, was laut Hersteller außerhalb liegt. Kandidat für Modellgrenzen 80–230 bzw. 110–280 |
+| P37–P42 | 80–230 m³/h (303 i/SOL), 110–280 (403 SOL) | 60–250 | 60–250 | **Eingabe für LWZ 303 erlaubt 60–79 und 231–250**, was laut Hersteller außerhalb liegt. Kandidat für Modellgrenzen 80–230 bzw. 110–280. **Seit v0.11.1 Eingabe 60–230** |
 | P49 | 10–25 °C | 10–24 | 10–24 | UI 1 K enger, unkritisch |
 | P75 | 0–2 | 0–1 | nur lesen | Fachmann kennt drei Stufen |
 | P59 | 0–300 min | 0–0 | nur lesen | Bereich fehlt im Katalog |
@@ -100,6 +100,6 @@ Auffällig: Bei P21/P22 sind in Spalte B und C die Werkseinstellungen der SOL-Va
 ## Mögliche Folgearbeiten
 
 - Anzeige von `parameter_p84_solar` als P83 bezeichnen (Schlüssel/ID unverändert).
-- Eingabegrenzen P37–P42: Festlegung 08.12.2026 nur Obergrenze 230 m³/h, vorgemerkt für v0.11 ([Roadmap](../ROADMAP.md)). Keine Untergrenze 80, weil die Anlage P37/P40 = 75 m³/h hält.
+- Eingabegrenzen P37–P42: Festlegung 08.12.2026 nur Obergrenze 230 m³/h, umgesetzt in v0.11.1 ([Roadmap](../ROADMAP.md)). Keine Untergrenze 80, weil die Anlage P37/P40 = 75 m³/h hält.
 - Fehlende Lesebereiche (P17, P59, P70–P74, P75, P81–P84) aus der Fachmann-Liste in den Katalog übernehmen, mit Quellenangabe statt FHEM.
 - Aktuell gelesene Werte mit Spalte C vergleichen; P26–P28 am Bedienteil prüfen.

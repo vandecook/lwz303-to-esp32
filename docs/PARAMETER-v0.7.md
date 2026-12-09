@@ -77,12 +77,12 @@ Die folgende Tabelle zeigt den Softwareumfang. Modellabhängige oder am Gerät n
 | P34 | Warmwasser Zusatzheizung Temperaturgrenze | 07 | Lesen | – | °C |
 | P35 | Legionellenprogramm Intervall | 07 | Lesen | – | Days |
 | P36 | Warmwasser maximale Ladedauer | 07 | Lesen | – | h |
-| P37 | Zuluft Stufe 1 einstellen | 01 | Einstellen | 60–250; Schritt 1 | m³/h |
-| P38 | Zuluft Stufe 2 einstellen | 01 | Einstellen | 60–250; Schritt 1 | m³/h |
-| P39 | Zuluft Stufe 3 einstellen | 01 | Einstellen | 60–250; Schritt 1 | m³/h |
-| P40 | Abluft Stufe 1 einstellen | 01 | Einstellen | 60–250; Schritt 1 | m³/h |
-| P41 | Abluft Stufe 2 einstellen | 01 | Einstellen | 60–250; Schritt 1 | m³/h |
-| P42 | Abluft Stufe 3 einstellen | 01 | Einstellen | 60–250; Schritt 1 | m³/h |
+| P37 | Zuluft Stufe 1 einstellen | 01 | Einstellen | 60–230 (bis 0.11.0: 60–250); Schritt 1 | m³/h |
+| P38 | Zuluft Stufe 2 einstellen | 01 | Einstellen | 60–230 (bis 0.11.0: 60–250); Schritt 1 | m³/h |
+| P39 | Zuluft Stufe 3 einstellen | 01 | Einstellen | 60–230 (bis 0.11.0: 60–250); Schritt 1 | m³/h |
+| P40 | Abluft Stufe 1 einstellen | 01 | Einstellen | 60–230 (bis 0.11.0: 60–250); Schritt 1 | m³/h |
+| P41 | Abluft Stufe 2 einstellen | 01 | Einstellen | 60–230 (bis 0.11.0: 60–250); Schritt 1 | m³/h |
+| P42 | Abluft Stufe 3 einstellen | 01 | Einstellen | 60–230 (bis 0.11.0: 60–250); Schritt 1 | m³/h |
 | P43 | Lueftung Stufe 3 Zeitvorgabe | 01 | Lesen | – | min |
 | P44 | Lueftung Stufe 2 Zeitvorgabe | 01 | Lesen | – | min |
 | P45 | Lueftung Stufe 1 Zeitvorgabe | 01 | Lesen | – | min |

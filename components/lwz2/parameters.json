@@ -775,7 +775,7 @@
       "writable": true,
       "legacy": false,
       "min": 60,
-      "max": 250,
+      "max": 230,
       "step": 1.0,
       "unit": "m³/h",
       "sol_only": false
@@ -796,7 +796,7 @@
       "writable": true,
       "legacy": false,
       "min": 60,
-      "max": 250,
+      "max": 230,
       "step": 1.0,
       "unit": "m³/h",
       "sol_only": false
@@ -817,7 +817,7 @@
       "writable": true,
       "legacy": false,
       "min": 60,
-      "max": 250,
+      "max": 230,
       "step": 1.0,
       "unit": "m³/h",
       "sol_only": false
@@ -838,7 +838,7 @@
       "writable": true,
       "legacy": false,
       "min": 60,
-      "max": 250,
+      "max": 230,
       "step": 1.0,
       "unit": "m³/h",
       "sol_only": false
@@ -859,7 +859,7 @@
       "writable": true,
       "legacy": false,
       "min": 60,
-      "max": 250,
+      "max": 230,
       "step": 1.0,
       "unit": "m³/h",
       "sol_only": false
@@ -880,7 +880,7 @@
       "writable": true,
       "legacy": false,
       "min": 60,
-      "max": 250,
+      "max": 230,
       "step": 1.0,
       "unit": "m³/h",
       "sol_only": false

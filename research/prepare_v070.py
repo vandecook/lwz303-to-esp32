@@ -59,6 +59,8 @@ for block in ('01','03','05','06','07','08','0A','0E','10','17'):
         elif limits: lower,upper = int(limits[1]),int(limits[2])
         else: lower,upper = 0,0
         if n in (37,38,39,40,41,42): unit='m³/h'
+        # v0.11.1: manufacturer limit LWZ 303 i/SOL is 80..230 m3/h; keep 60 because the plant runs P37/P40 at 75.
+        if n in (37,38,39,40,41,42): upper=230
         step = 1/int(divisor)
         row=dict(id=identifier,number=n,key=legacy.get(n,f'parameter_p{n:02d}'+('_solar' if identifier==184 else '')),
                  label='Solar Warmwassertemperatur' if identifier==184 else labels.get(n,name),source=name,block=block,offset=(int(pos)-4)//2,
