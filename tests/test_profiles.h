@@ -29,6 +29,7 @@ void profile_tests() {
   actual[4]=1;t.parse_frame_(5,frame(5,actual));assert(recognized.state=="Benutzerdefiniert"); // P15 participates.
   actual[4]=0;t.parse_frame_(5,frame(5,actual));
   fake_millis+=180001;t.profiles_tick_();assert(recognized.state.find("Veraltet:")==0 && data.state.find("veraltet")==0);
+  assert(data.state.find("Alter")==std::string::npos);
   assert(!t.copy_actual_to_profile());
   t.parse_frame_(5,frame(5,{0,2,0,20}));assert(recognized.state.find("Unbekannt")==0);
   t.parse_frame_(5,frame(5,actual));

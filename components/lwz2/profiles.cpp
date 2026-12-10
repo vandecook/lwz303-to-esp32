@@ -147,7 +147,7 @@ void LWZ2Component::profiles_tick_() {
   }
   if (match != profile_match_last_) { profile_match_last_ = match; v04_publish_text_("profile_recognized", match); }
   const std::string data = profile_read_seen_ ? std::string(profile_fresh_() ? "frisch; " : "veraltet; ") +
-      "Alter " + std::to_string((millis() - profile_read_ms_) / 1000) + "s; P13/P14/P15=" +
+      "P13/P14/P15=" +
       std::to_string(profile_actual_[0] / 10.0f) + "/" + std::to_string(profile_actual_[1] / 10.0f) + "/" + std::to_string(profile_actual_[2] / 10.0f) : "Block 05 / P13-P15 nicht vollstaendig verfuegbar";
   if (data != profile_status_last_) { profile_status_last_ = data; v04_publish_text_("profile_data_status", data); }
   v04_publish_text_("profile_last_applied", profiles_.last_applied.used ?

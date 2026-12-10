@@ -33,6 +33,9 @@ void v06_tests() {
   auto request = [&](uint8_t a, uint8_t b) { t.parse_frame_(0xF2, frame(0xF2,{a,b,2,2,0,0})); };
   running(); request(2,2);
   assert(temp.state==12.3f && compressor.valid && compressor.state && fb_fresh.state);
+  { // v0.11.2: no second counter, so the text stays stable without new data (recorder).
+    const std::string before = quality.state; fake_millis += 5000; t.v06_publish_();
+    assert(quality.state == before && quality.state.find("s;") == std::string::npos); fake_millis -= 5000; }
   assert(purpose.state=="Heizung (vorlaeufig)" && purpose_valid.state);
   assert(demand.state=="Heizung und Warmwasser angefordert");
   request(0,0); assert(purpose.state=="Warmwasser (vorlaeufig)");
@@ -47,7 +50,7 @@ void v06_tests() {
   t.v03_stale_(); t.update_communication_state_(); t.v06_publish_();
   assert(temp.state==12.3f && compressor.valid && compressor.state && stage.state==2);
   assert(!fb_fresh.state && !f2_fresh.state && !purpose_valid.state);
-  assert(purpose.state=="Heizung (vorlaeufig)" && quality.state.find("FB=veraltet/31s")!=std::string::npos);
+  assert(purpose.state=="Heizung (vorlaeufig)" && quality.state.find("FB=veraltet;")!=std::string::npos);
   assert(h1.state==4660 && t.block_fresh_(9)); // History has its own, longer interval.
   request(0,0); assert(!purpose_valid.state && purpose.state=="Heizung (vorlaeufig)");
   running(); assert(purpose.state=="Warmwasser (vorlaeufig)" && purpose_valid.state);

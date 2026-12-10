@@ -127,8 +127,8 @@ std::string LWZ2Component::clock_now_stamp_() const {
 void LWZ2Component::publish_fan_stage_diagnostics_(int stage) {
   auto age = [&](bool seen, uint32_t at, uint32_t max_age) {
     if (!seen) return std::string("fehlt");
-    return std::string(v04_fresh(seen, at, max_age) ? "frisch/" : "veraltet/") +
-        std::to_string((millis() - at) / 1000) + "s";
+    // No age in seconds, so the state only changes when freshness or values change.
+    return std::string(v04_fresh(seen, at, max_age) ? "frisch" : "veraltet");
   };
   const std::string value = std::string("Stufe=") + (stage < 0 ?
       (fan_stage_display_last_ < 0 ? "unbekannt" : std::to_string(fan_stage_display_last_) + " (letzte gueltige; unbestaetigt)") : std::to_string(stage)) +

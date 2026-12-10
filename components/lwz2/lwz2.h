@@ -267,6 +267,7 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   int64_t clock_epoch_{0};  // LWZ clock as seconds since 2000-01-01 at clock_ms_.
   std::string clock_now_stamp_() const;  // LWZ clock extrapolated with the monotonic uptime.
   std::string fan_stage_diagnostic_last_;
+  std::string data_quality_last_;
   int fan_stage_display_last_{-1};  // Display only; never used as evidence by F5/F6.
   void publish_fan_stage_diagnostics_(int stage);
   void v04_setup_();

@@ -39,7 +39,7 @@ Die Auswahl, die gespeicherten Profile und die letzte bestätigte Anwendung blei
 | Unbekannt | Seit Start/Decoderwechsel fehlen vollständige P13/P14/P15-Werte |
 | Veraltet: … | Nur die letzte gelesene Kombination ist noch bekannt; die bisherige Zuordnung wird ausdrücklich als veraltet angezeigt |
 | Profil zuletzt angewendet | Zuletzt durch unabhängiges Rücklesen bestätigte und gespeicherte Anwendung; **kein Nachweis**, dass dieses Profil jetzt noch aktiv ist |
-| Profil Datenstatus | Alter und zuletzt gelesene P13/P14/P15-Werte |
+| Profil Datenstatus | frisch/veraltet und zuletzt gelesene P13/P14/P15-Werte (Alter in Sekunden nur bis v0.11.1) |
 
 Eine Änderung über die Anlagen-Slider wird beim zugehörigen Lesen/Schreiben/Rücklesen erkannt. Änderungen direkt an der LWZ werden erst mit der nächsten Block-05-Abfrage erkannt. „Profil Anlagenwerte jetzt lesen“ fordert die Abfrage vorzeitig an. Die Auswertung vergleicht die ganzzahligen Rohwerte, nicht ungenaue Fließkommazahlen. Manuelle Eingriffe überschreiben keine gespeicherten Profile.
 

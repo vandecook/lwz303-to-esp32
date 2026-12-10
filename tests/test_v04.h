@@ -31,12 +31,12 @@ void v04_tests() {
     feed(probe); assert(shown.state==1 && probe.current_fan_stage_()==1);
     fake_millis+=31000; probe.v04_tick_();
     assert(shown.state==1 && probe.current_fan_stage_()==-1 && data.state=="Unbekannt");
-    assert(details.state.find("veraltet/31s")!=std::string::npos && details.state.find("unbestaetigt")!=std::string::npos);
+    assert(details.state.find("EE=veraltet;")!=std::string::npos && details.state.find("unbestaetigt")!=std::string::npos);
     fake_millis+=120000; probe.v04_tick_(); assert(shown.state==1 && !probe.saved_.fans[0].active);
     // Refreshing only EE cannot validate missing F6/settings or restart a fault interval.
     std::vector<uint8_t> ee(19); ee[0]=1;ee[5]=1;
     probe.parse_frame_(0xEE,frame(0xEE,ee)); assert(shown.state==1 && probe.current_fan_stage_()==-1);
-    assert(details.state.find("EE=frisch/0s")!=std::string::npos);
+    assert(details.state.find("EE=frisch;")!=std::string::npos);
     feed(probe,2); assert(shown.state==0 && probe.current_fan_stage_()==0);
     feed(probe,9); assert(shown.state==0 && probe.current_fan_stage_()==-1);
     assert(details.state.find("ProgFAN=9")!=std::string::npos && details.state.find("unbestaetigt")!=std::string::npos);

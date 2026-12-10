@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.2 - 2026-12-10
+
+- **Weniger Einträge im HA-Recorder.** „Datenqualitaet je Statusblock“, „Luefterstufe Datenbasis“ und „Profil Datenstatus“ zeigen kein Alter in Sekunden mehr, nur noch `fehlt` / `frisch` / `veraltet`. Bisher änderte der mitlaufende Sekundenzähler den Text bei der sekündlichen Aktualisierung jedes Mal, und Home Assistant speicherte jede Sekunde eine neue Zeile (in der Praxis 1,2 bis 1,8 Mio. Zeilen, 330 bis 500 MB je Sensor). Jetzt ändert sich der Text nur, wenn ein Block zwischen frisch und veraltet wechselt oder sich ein Wert ändert.
+- „Datenqualitaet je Statusblock“ wird nur noch bei Änderung gesendet, wie die beiden anderen Sensoren schon vorher.
+- Die Frische je Block bleibt als Binärsensor `block_XX_fresh` erhalten. Namen, IDs und Domänen bleiben unverändert.
+- Noch nicht am Gerät geprüft.
+
 ## 0.11.1 - 2026-12-09
 
 - **P37–P42 (Zu- und Abluft Stufe 1–3) höchstens 230 m³/h.** Die Obergrenze der Eingabe sinkt von 250 auf 230 m³/h, die Herstellerangabe für LWZ 303 i/SOL laut Fachmann-Parameterliste. Die Untergrenze bleibt 60 m³/h: Die Herstellerangabe 80 würde die an der Anlage eingestellten 75 m³/h für P37/P40 sperren. [Abgleich](docs/FACHMANN-PARAMETERLISTE.md)

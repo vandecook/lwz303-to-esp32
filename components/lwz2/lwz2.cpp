@@ -21,7 +21,7 @@ static constexpr WeeklyProgramEntities WEEKLY_PROGRAMS[]{
 };
 
 void LWZ2Component::setup() {
-  ESP_LOGI(TAG, "Starting LWZ component v0.11.1 (device FW independent of decoder profile)");
+  ESP_LOGI(TAG, "Starting LWZ component v0.11.2 (device FW independent of decoder profile)");
   parameters_invalidate_();
   this->frame_.reserve(128);
   for (auto command : {0xFB, 0xF3, 0xF4, 0xE8, 9, 0xEE, 0xFC, 0x17, 0x05, 0x0B, 0x0C, 0x0D}) {
@@ -1020,13 +1020,13 @@ void LWZ2Component::v06_publish_() {
     if (!quality.empty()) quality += "; ";
     quality += code;
     quality += "=";
-    quality += !block_seen_[c] ? "fehlt" : block_fresh_(c) ? "frisch/" : "veraltet/";
-    if (block_seen_[c]) quality += std::to_string((now - block_success_[c]) / 1000) + "s";
+    // No age in seconds: a counting value would change the state every second (HA recorder bloat).
+    quality += !block_seen_[c] ? "fehlt" : block_fresh_(c) ? "frisch" : "veraltet";
     binary((std::string("block_") + code + "_fresh").c_str(), block_fresh_(c));
   }
   for (unsigned i = 0; i < 3; i++)
     binary(WEEKLY_PROGRAMS[i].fresh, block_fresh_(FIRST_WEEKLY_PROGRAM_COMMAND + i));
-  v04_publish_text_("data_quality", quality);
+  if (quality != data_quality_last_) { data_quality_last_ = quality; v04_publish_text_("data_quality", quality); }
   // Require a recent FB observation as well as F2. Held compressor state is display-only.
   const bool live = block_fresh_(0xFB) && now - block_success_[0xFB] <= live_age_ms_();
   const bool control = block_fresh_(0xF2);
