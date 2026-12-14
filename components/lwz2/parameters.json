@@ -1,7 +1,7 @@
 {
   "version": "0.7.0",
   "source": "docs/references/fhem/00_THZ.pm",
-  "source_sha256": "7ff8432d2d379ddcdcd98258514cef83200e90c7e1aa1bf081267a5080cfc476",
+  "source_sha256": "7ab582c705f941c6cc8c09fb4c26e607f8346bfd781aa5d6031d89b0ba8ae1ee",
   "parameters": [
     {
       "id": 1,

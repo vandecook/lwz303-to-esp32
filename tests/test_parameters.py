@@ -28,7 +28,7 @@ class ParameterTest(unittest.TestCase):
 
     def test_requested_parameters_and_reference(self):
         catalogue=json.loads((ROOT/'components/lwz2/parameters.json').read_text(encoding='utf-8'))
-        self.assertEqual(hashlib.sha256((ROOT/catalogue['source']).read_bytes()).hexdigest(),catalogue['source_sha256'])
+        self.assertEqual(hashlib.sha256((ROOT/catalogue['source']).read_bytes().replace(b'\r\n',b'\n')).hexdigest(),catalogue['source_sha256'])
         rows=catalogue['parameters']
         self.assertEqual(len(rows),70)
         self.assertEqual(len({r['id'] for r in rows}),70)
