@@ -1,4 +1,4 @@
-# LWZ303 to ESP32 – v0.12.1
+# LWZ303 to ESP32 – v0.12.2
 
 ## Zweck des Projekts
 
@@ -24,6 +24,8 @@ Die Implementierung nutzt Informationen aus dem Projekt von **Robert Penz** sowi
 - [FHEM: 00_THZ.pm, verwendete Referenzrevision](https://github.com/mhop/fhem-mirror/blob/0178ba5567d8b203db51215d29406454f1c7d001/fhem/FHEM/00_THZ.pm) – Decoder, Datenfelder, Skalierungen und Schreibverfahren. Eine unveränderte Kopie mit Lizenz und Herkunftsnachweis ist als [Dokumentationsreferenz](docs/references/README.md) im Paket enthalten.
 
 ## Aktueller Funktionsstand
+
+**v0.12.2:** P34 (Grenz-Außentemperatur sofortige el. Nachheizung Warmwasser, −10 bis 10 °C, vorzeichenbehaftet) ist einstellbar (neues Feld „P34 Warmwasser Zusatzheizung Temperaturgrenze einstellen“). Damit sind 34 Parameter einstellbar.
 
 **v0.12.1:** Nur Werkzeug und Tests: Der Referenz-Hash des Katalogs ignoriert Zeilenenden, dadurch besteht `tests/test_parameters.py` unter Windows und in der CI. Firmware-Funktion unverändert gegenüber v0.12.0.
 

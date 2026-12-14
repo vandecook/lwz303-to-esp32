@@ -32,7 +32,7 @@ class ParameterTest(unittest.TestCase):
         rows=catalogue['parameters']
         self.assertEqual(len(rows),70)
         self.assertEqual(len({r['id'] for r in rows}),70)
-        requested=set(range(1,16))|{19,31,32,47,49,78,79}|set(range(37,43))|set(range(54,59))
+        requested=set(range(1,16))|{19,31,32,34,47,49,78,79}|set(range(37,43))|set(range(54,59))
         self.assertEqual({r['number'] for r in rows if r['writable']},requested)
         self.assertEqual([r['number'] for r in catalogue['unavailable']],[86])
         # v0.11.1: airflow stages capped at the LWZ 303 manufacturer maximum, lower limit kept.

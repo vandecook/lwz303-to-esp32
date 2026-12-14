@@ -37,7 +37,7 @@ static constexpr ParameterRule PARAMETER_RULES[]{
   {31, 0x06, 11, 1, 1, 23, 23, false, true, false, 0.0f, 3.0f, 1.0f},
   {32, 0x07, 0, 1, 10, 10, 10, false, true, false, 2.0f, 10.0f, 0.1f},
   {33, 0x07, 1, 1, 1, 10, 10, false, false, false, 0.0f, 240.0f, 1.0f},
-  {34, 0x07, 2, 2, 10, 10, 10, true, false, false, -10.0f, 10.0f, 0.1f},
+  {34, 0x07, 2, 2, 10, 10, 10, true, true, false, -10.0f, 10.0f, 0.1f},
   {35, 0x07, 4, 1, 1, 10, 10, false, false, false, 3.0f, 30.0f, 1.0f},
   {36, 0x07, 5, 1, 1, 10, 10, false, false, false, 6.0f, 12.0f, 1.0f},
   {37, 0x01, 0, 2, 1, 22, 15, false, true, false, 60.0f, 230.0f, 1.0f},

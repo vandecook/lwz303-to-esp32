@@ -73,7 +73,7 @@ ASSIGN = {
     ],
     "lwz_dhw_config": [
         "dhw_day_setpoint", "dhw_night_setpoint", "p01-p12_p06_d_h_wset_temp_standby",
-        "p01-p12_p11_d_h_wset_temp_manual", *P(6, 11, 32, 33, 34, 35, 36, 84), "dhw_weekly_program",
+        "p01-p12_p11_d_h_wset_temp_manual", *P(6, 11, 32, 33, 34, 35, 36, 84), "parameter_p34_setting", "dhw_weekly_program",
     ],
     "lwz_fan": [
         "current_fan_stage", "fan_run_reason", "s_program_prog_state_f_a_n",

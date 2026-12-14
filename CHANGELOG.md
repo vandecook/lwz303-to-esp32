@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.2 - 2026-12-14
+
+- **P34 einstellbar** (neues Feld „P34 Warmwasser Zusatzheizung Temperaturgrenze einstellen“, −10 bis 10 °C, Schritt 0,1). P34 ist die Außentemperatur, unter der die elektrische Nacherwärmung bei der Warmwasserbereitung sofort ohne Wartezeit (P33) mithilft; Standard −10 °C. Block `07`, Offset 2, zwei Byte vorzeichenbehaftet (wie P78); Vormerken, gesammeltes Schreiben und Rücklesen wie bei allen Einstellfeldern. Der Sensor „P34 …“ bleibt. Damit sind 34 Parameter einstellbar.
+- Erklärtexte für Sensor und Einstellfeld. Noch nicht am Gerät geprüft, besonders das Schreiben eines negativen Werts in Block `07`.
+
 ## 0.12.1 - 2026-12-14
 
 - **CI-Korrektur.** Der Hash der FHEM-Referenzdatei im Katalog wird mit zu LF normalisierten Zeilenenden berechnet (Generator `research/prepare_v070.py` und `tests/test_parameters.py`). v0.12.0 hatte ihn unter Windows mit CRLF erzeugt, die CI (Linux) schlug fehl. Behebt auch den bisher bekannten Windows-Fehler dieses Tests.

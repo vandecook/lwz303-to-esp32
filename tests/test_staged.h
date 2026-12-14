@@ -171,5 +171,32 @@ void staged_tests() {
     assert(shown.state == 20.0f && setting.state == 20.0f);
     assert(t.tx.empty());
   }
-  std::cout << "PASS v0.10: staged parameter changes, multi-step edits, one SET per block, no-op blocks, failure handling, discard, signed P78, P47 block 03\n";
+  {
+    // 0.12.2: P34 (block 07, offset 2, two bytes signed) is writable; P32/P33 neighbours stay intact.
+    Staged t; text_sensor::TextSensor status; sensor::Sensor shown; LWZParameterNumber setting;
+    t.set_parameter_overview(true); t.set_firmware("2.16"); t.set_device_model("SOL");
+    t.set_write_status_text_sensor(&status);
+    t.set_parameter_sensor(34, &shown); setting.set_parent(&t, 34); t.set_parameter_number(34, &setting);
+    std::vector<uint8_t> b07(10, 0x11); b07[2] = 0xff; b07[3] = 0xce;  // P34 -5.0
+    t.parse_frame_(0x07, frame(0x07, b07));
+    assert(shown.state == -5.0f && setting.state == -5.0f);
+    t.set_writes_enabled(true);
+    number::Number *n = &setting;
+    n->control(-10.5f);  // Below the catalogue range: rejected.
+    assert(t.staged_.empty());
+    n->control(-10.0f);
+    assert(t.staged_.size() == 1 && t.staged_summary() == "1 geaendert: P34=-10.0");
+    assert(t.commit_staged() && t.write_command_ == 0x07);
+    t.write_response_(frame(0x07, b07));
+    auto want07 = b07; want07[2] = 0xff; want07[3] = 0x9c;  // -100 raw
+    assert(t.write_stage_ == Staged::WriteStage::SET && t.write_expected_ == want07);
+    t.write_response_(frame(0x07, {}));
+    t.write_response_(frame(0x07, want07));
+    assert(t.write_stage_ == Staged::WriteStage::NONE && t.staged_.empty());
+    assert(status.state.find("verified:") == 0);
+    t.parse_frame_(0x07, frame(0x07, want07));
+    assert(shown.state == -10.0f && setting.state == -10.0f);
+    assert(t.tx.empty());
+  }
+  std::cout << "PASS v0.10: staged parameter changes, multi-step edits, one SET per block, no-op blocks, failure handling, discard, signed P78, P47 block 03, signed P34 block 07\n";
 }

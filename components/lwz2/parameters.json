@@ -709,13 +709,14 @@
       "signed": true,
       "minimum": 10,
       "minimum_214": 10,
-      "writable": false,
+      "writable": true,
       "legacy": false,
       "min": -10,
       "max": 10,
       "step": 0.1,
       "unit": "°C",
-      "sol_only": false
+      "sol_only": false,
+      "setting_key": "parameter_p34_setting"
     },
     {
       "id": 35,

@@ -1,16 +1,16 @@
 # Parameterliste: Herstellerstandard und aktuelle Einstellung
 
-Stand: 14.12.2026 · Projektversion 0.11.2 · LWZ 303 SOL, Firmware 2.16
+Stand: 14.12.2026 (abends) · Projektversion 0.12.1 · LWZ 303 SOL, Firmware 2.16
 
 **Herstellerstandard:** Fachmann-Anleitung Stand 3/04, Parameterliste S. 19–22 ([Abgleich](FACHMANN-PARAMETERLISTE.md)), jeweils der Wert für die **LWZ 303 SOL** (Klammerwert). Bei P54–P57 gelten die Klammerwerte „bei Solarbetrieb“; die Anlage hat die Solarfunktion deaktiviert.
-**Aktuell:** am 14.12.2026 aus Home Assistant gelesen (70/70 Parameter frisch). P14 und die Heizkurve siehe unten. „≠“ markiert Abweichungen vom Standard. P86 ist nicht lesbar (kein 2.x-Zugriff). P26–P28 und P76, P85, P87–P89 stehen nicht im Katalog bzw. ohne Standard in der gedruckten Liste.
+**Aktuell:** am 14.12.2026 aus Home Assistant gelesen (70/70 Parameter frisch), danach P47 und P42 geändert (siehe Auffälligkeiten). P14 und die Heizkurve siehe unten. „≠“ markiert Abweichungen vom Standard. P86 ist nicht lesbar (kein 2.x-Zugriff). P26–P28 und P76, P85, P87–P89 stehen nicht im Katalog bzw. ohne Standard in der gedruckten Liste.
 
 ## Heizkurve HK1
 
 | Parameter | Hersteller | Normalwert (Nutzer) | Aktuell gelesen |
 |---|---:|---:|---:|
 | P13 Steigung | 0,6 | 0,3 K/K | 0,3 |
-| P14 Fußpunktverschiebung | 0 K | 1,0 K | **1,5 K ≠** (Profil „Winter Reduced“ aktiv) |
+| P14 Fußpunktverschiebung | 0 K | **1,0 K** | **1,5 K ≠** (0,5 K über dem Normalwert) |
 | P15 Raumeinfluss | 0 | 0 | 0 |
 
 ## Alle Parameter
@@ -30,7 +30,7 @@ Stand: 14.12.2026 · Projektversion 0.11.2 · LWZ 303 SOL, Firmware 2.16
 | P11 | Warmwasser Handbetrieb | °C | 45 | 45 | |
 | P12 | Lüfterstufe Handbetrieb | | 2 | 3 | ≠ |
 | P13 | Steigung Heizkurve HK1 | | 0,6 | 0,3 | ≠ |
-| P14 | Fußpunktverschiebung HK1 | K | 0 | 1,5 | ≠ |
+| P14 | Fußpunktverschiebung HK1 | K | 0 | 1,5 (Normalwert Nutzer: **1,0**) | ≠ |
 | P15 | Raumeinfluss HK1 | | 0 | 0 | |
 | P16 | Steigung Heizkurve HK2 | | 0,6 | 0,3 | ≠ |
 | P17 | Fußpunktverschiebung HK2 | K | 0 | 0 | |
@@ -58,12 +58,12 @@ Stand: 14.12.2026 · Projektversion 0.11.2 · LWZ 303 SOL, Firmware 2.16
 | P39 | Zuluft Stufe 3 | m³/h | 170 | 130 | ≠ |
 | P40 | Abluft Stufe 1 | m³/h | 100 | 80 (am 14.12.2026 von 75 geändert) | ≠ |
 | P41 | Abluft Stufe 2 | m³/h | 135 | 100 | ≠ |
-| P42 | Abluft Stufe 3 | m³/h | 170 | 120 (am 14.12.2026 von 60 geändert) | ≠ |
+| P42 | Abluft Stufe 3 | m³/h | 170 | 170 (am 14.12.2026 von 60 über 120 geändert) | |
 | P43 | Lüftungszeit außerplanmäßig Stufe 3 | min | 60 | 60 | |
 | P44 | Lüftungszeit außerplanmäßig Stufe 2 | min | 60 | 60 | |
 | P45 | Lüftungszeit außerplanmäßig Stufe 1 | min | 60 | 60 | |
 | P46 | Lüftungszeit außerplanmäßig Stufe 0 | min | 60 | 60 | |
-| P47 | Wiedereinschaltverzögerung Verdichter | min | 20 | **0** | ≠ |
+| P47 | Wiedereinschaltverzögerung Verdichter | min | 20 | 20 (am 14.12.2026 von 0 geändert) | |
 | P48 | Leistung Fortluftlüfter | % | 60 | 60 | |
 | P49 | Umschalttemperatur Sommer/Winter | °C | 20 | 18 | ≠ |
 | P50 | Hysterese Sommer/Winter | K | 1 | 2 | ≠ |
@@ -91,8 +91,10 @@ Stand: 14.12.2026 · Projektversion 0.11.2 · LWZ 303 SOL, Firmware 2.16
 
 ## Auffälligkeiten
 
-- **P42:** war 60 m³/h (unter Stufe 2 und unter der Herstellergrenze 80), am 14.12.2026 auf 120 gesetzt und zurückgelesen.
-- **P47 = 0 min:** keine Wiedereinschaltverzögerung des Verdichters (Standard 20, handschriftlich ebenfalls 20). Das schont den Verdichter bei Taktbetrieb nicht.
-- **P14 = 1,5 K** statt des gewohnten 1,0 K; das aktive Profil „Winter Reduced“ setzt 0,3 / 1,5 / 0.
+- **P42:** war 60 m³/h (unter Stufe 2 und unter der Herstellergrenze 80), am 14.12.2026 auf 120 und danach auf 170 gesetzt und zurückgelesen. Zuluft Stufe 3 (P39) steht auf 130, die Abluft ist damit 40 m³/h höher.
+- **P47:** stand auf 0 min (keine Wiedereinschaltverzögerung), am 14.12.2026 mit v0.12.1 auf 20 min gesetzt und zurückgelesen (erster Schreibzugriff auf Block 03, bestätigt).
+- **P14 = 1,5 K** statt des Normalwerts **1,0 K**. Die Anlage meldet „Benutzerdefiniert“, das gespeicherte Profil 3 „Winter Reduced“ hat laut Entwurfsfeld 0,8 K. Die frühere Angabe „Winter Reduced aktiv, setzt 1,5“ war nicht belegt.
+- **P34 = −5 °C** (Standard −10): el. Nachheizung des Warmwassers beginnt früher. Noch ohne Einstellfeld im Projekt.
+- P37 zwischenzeitlich auf 170 gesetzt und am selben Tag wieder auf 80 zurückgestellt.
 - P37/P40 standen auf 75 m³/h (unter der Herstellergrenze 80) und wurden am 14.12.2026 auf 80 gesetzt.
 - P21–P24, P29–P33, P35, P36, P43–P46, P48, P58 und P70–P84 entsprechen dem Standard.

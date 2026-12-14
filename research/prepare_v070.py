@@ -7,7 +7,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 source = ROOT / 'docs/references/fhem/00_THZ.pm'
 fhem = source.read_text(encoding='utf-8')
-requested = set(range(1, 16)) | {19, 31, 32, 47, 49, 78, 79, 86} | set(range(37, 43)) | set(range(54, 59))
+requested = set(range(1, 16)) | {19, 31, 32, 34, 47, 49, 78, 79, 86} | set(range(37, 43)) | set(range(54, 59))
 legacy = {1:'heating_day_setpoint', 2:'heating_night_setpoint', 4:'dhw_day_setpoint',
           5:'dhw_night_setpoint', 7:'fan_stage_day', 8:'fan_stage_night',
           13:'hc1_gradient', 14:'hc1_low_end', 15:'hc1_room_influence'}
@@ -74,6 +74,7 @@ for block in ('01','03','05','06','07','08','0A','0E','10','17'):
                  minimum=minimum,minimum_214=15 if block=='01' else minimum,
                  writable=writable,legacy=n in legacy,min=lower,max=upper,step=step,unit=unit,
                  sol_only=block=='08' or n==25)
+        if n == 34: row['setting_key'] = 'parameter_p34_setting'  # v0.12.2: keep the P34 sensor, add a separate setting.
         if n == 47: row['setting_key'] = 'parameter_p47_setting'  # v0.12.0: keep the P47 sensor, add a separate setting.
         if n == 78: row['setting_key'] = 'parameter_p78_setting'  # v0.10.1: keep the P78 sensor, add a separate setting.
         rows.append(row)
@@ -93,4 +94,4 @@ for r in rows:
     lines.append('  {'+', '.join([str(r['id']),'0x'+r['block'],str(r['offset']),str(r['length']),str(r['divisor']),str(r['minimum']),str(r['minimum_214']),str(r['signed']).lower(),str(r['writable']).lower(),str(r['sol_only']).lower(),str(float(r['min']))+'f',str(float(r['max']))+'f',str(float(r['step']))+'f'])+'},')
 lines+=['};','}  // namespace esphome::lwz2','']
 (ROOT/'components/lwz2/parameters.h').write_text('\n'.join(lines),encoding='utf-8')
-print(f'Generated {len(rows)} source-backed parameter definitions; 33 writable, P86 unavailable.')
+print(f'Generated {len(rows)} source-backed parameter definitions; 34 writable, P86 unavailable.')

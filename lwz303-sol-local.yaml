@@ -7,7 +7,7 @@ esphome:
   friendly_name: ${device_name}
   project:
     name: vandecook.lwz303-to-esp32
-    version: "0.12.1"
+    version: "0.12.2"
   min_version: 2026.10.2
   on_boot:
     priority: -100
@@ -233,6 +233,11 @@ lwz2:
       sorting_group_id: lwz_dhw_config
   parameter_p34:
     name: "P34 Warmwasser Zusatzheizung Temperaturgrenze"
+    web_server:
+      sorting_group_id: lwz_dhw_config
+  parameter_p34_setting:
+    name: "P34 Warmwasser Zusatzheizung Temperaturgrenze einstellen"
+    mode: box
     web_server:
       sorting_group_id: lwz_dhw_config
   parameter_p35:
