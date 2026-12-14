@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.1 - 2026-12-14
+
+- **CI-Korrektur.** Der Hash der FHEM-Referenzdatei im Katalog wird mit zu LF normalisierten Zeilenenden berechnet (Generator `research/prepare_v070.py` und `tests/test_parameters.py`). v0.12.0 hatte ihn unter Windows mit CRLF erzeugt, die CI (Linux) schlug fehl. Behebt auch den bisher bekannten Windows-Fehler dieses Tests.
+- Firmware-Funktion gegenüber 0.12.0 unverändert (nur die Versionsnummer).
+
 ## 0.12.0 - 2026-12-14
 
 - **P47 Verdichter-Wiederanlaufverzögerung einstellbar** (neues Feld „P47 Verdichter Wiederanlaufverzoegerung einstellen“, 0–20 min, Schritt 1, Standard 20). Vorgemerkt und gesammelt geschrieben wie alle Einstellfelder, Block `03` (Offset 8, ein Byte) mit frischem Lesen, Ändern nur des Zielbytes und Rücklesen. Der Sensor „P47 Verdichter Wiederanlaufverzoegerung“ bleibt. Damit sind 33 Parameter einstellbar. Neu, am Gerät noch nicht geprüft: Schreiben in Block `03`.
