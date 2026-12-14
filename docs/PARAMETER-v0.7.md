@@ -6,7 +6,7 @@ Stand: 16.11.2026. Lokales Quellpaket für die LWZ303, Geräte-Firmware 2.16; ES
 
 Der Webserver hat einen eigenen Bereich **Programmierte Parameter**. Er zeigt gespeicherte LWZ-Einstellungen, getrennt von aktuellen Messwerten. Vorhandene Entitätsnamen, explizite IDs, Domänen, Gerätebezeichnungen und Aktivierungszustände bleiben gegenüber 0.6.2 unverändert. Die Zuordnung im Webserver wurde für vorhandene Parametereinstellungen geändert; dadurch entstehen keine neuen HA-Identitäten für diese Entitäten.
 
-Von den 32 zum Einstellen angeforderten Parametern sind **31 umgesetzt**: P1–P15, P19, P31, P32, P37–P42, P49, P54–P58 und P79. Seit 0.10.1 ist zusätzlich P78 einstellbar. P86 bleibt offen, siehe unten. Alle im Katalog belegten nummerierten P-Felder werden lesend berücksichtigt; es wird keine lückenlose Folge bis P86 erfunden. Der Katalog umfasst 70 Felder, darunter zwei unterschiedliche P84-Zuordnungen der Referenz. Die tatsächliche Verfügbarkeit zusätzlicher Felder an Firmware 2.16 ist am Gerät zu prüfen.
+Von den 32 zum Einstellen angeforderten Parametern sind **31 umgesetzt**: P1–P15, P19, P31, P32, P37–P42, P49, P54–P58 und P79. Seit 0.10.1 ist zusätzlich P78 einstellbar, seit 0.12.0 P47 (Block 03). P86 bleibt offen, siehe unten. Alle im Katalog belegten nummerierten P-Felder werden lesend berücksichtigt; es wird keine lückenlose Folge bis P86 erfunden. Der Katalog umfasst 70 Felder, darunter zwei unterschiedliche P84-Zuordnungen der Referenz. Die tatsächliche Verfügbarkeit zusätzlicher Felder an Firmware 2.16 ist am Gerät zu prüfen.
 
 Bereits vorhandene Einstellfelder werden wiederverwendet. Wo bisher nur ein Sensor vorhanden war, bleibt dieser für bestehende Dashboards erhalten; ein zusätzliches Zahleneingabefeld ermöglicht nun das Einstellen. Insbesondere werden vorhandene Sensoren für Bereitschaftswerte und Luftmengen nicht in die Domäne `number` verschoben. Neue Eingaben sind nicht optimistisch: Der angezeigte Wert stammt aus der gelesenen Geräteantwort.
 
@@ -87,7 +87,7 @@ Die folgende Tabelle zeigt den Softwareumfang. Modellabhängige oder am Gerät n
 | P44 | Lueftung Stufe 2 Zeitvorgabe | 01 | Lesen | – | min |
 | P45 | Lueftung Stufe 1 Zeitvorgabe | 01 | Lesen | – | min |
 | P46 | Lueftung Stufe 0 Zeitvorgabe | 01 | Lesen | – | min |
-| P47 | Verdichter Wiederanlaufverzoegerung | 03 | Lesen | – | min |
+| P47 | Verdichter Wiederanlaufverzoegerung | 03 | Lesen; Einstellen seit 0.12.0 | 0–20; Schritt 1 | min |
 | P48 | Hauptluefter Vorgabe | 03 | Lesen | – | % |
 | P49 | Sommerbetrieb Temperatur | 06 | Einstellen | 10–24; Schritt 0.1 | °C |
 | P50 | Sommerbetrieb Hysterese | 06 | Lesen | – | K |

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0 - 2026-12-14
+
+- **P47 Verdichter-Wiederanlaufverzögerung einstellbar** (neues Feld „P47 Verdichter Wiederanlaufverzoegerung einstellen“, 0–20 min, Schritt 1, Standard 20). Vorgemerkt und gesammelt geschrieben wie alle Einstellfelder, Block `03` (Offset 8, ein Byte) mit frischem Lesen, Ändern nur des Zielbytes und Rücklesen. Der Sensor „P47 Verdichter Wiederanlaufverzoegerung“ bleibt. Damit sind 33 Parameter einstellbar. Neu, am Gerät noch nicht geprüft: Schreiben in Block `03`.
+- **Katalog: Bereiche und Einheiten aus der Fachmann-Liste** für die nur lesbaren Felder P17 (0–20 K), P30 (ab 1), P59 (0–300 min), P70–P74, P75 (0–2), P81 (2–15 K), P82 (0–500 min), P83 (0–70 °C, Katalogname „P84 Solar“) und P84 (0/1). Dadurch zeigen u. a. P59, P71–P74, P81–P83 eine Einheit in HA. Bereiche gelten nur für die Anzeige, nichts wird geschrieben. Namen und IDs unverändert (der Name „P84 Solar Warmwassertemperatur“ bleibt wegen der HA-Identität; der Erklärtext nennt P83).
+- **Geräteweb: Erklärtexte für alle Entitäten.** 120 weitere graue Erklärzeilen mit Tooltip (Messwerte, Status, Diagnose, Profile, Uhr, System); jetzt haben alle 265 Entitäten einen Text. Der Text zu P47 stimmt jetzt mit dem Handbuch überein (Zeit zählt ab dem Einschalten).
+- Noch nicht umgesetzt, weil Gerätedaten fehlen: Sperrzeit-Rohwerte, Filtertausch, P89, Störung im Klartext. Siehe [Roadmap](ROADMAP.md).
+- Noch nicht am Gerät geprüft.
+
 ## 0.11.2 - 2026-12-10
 
 - **Weniger Einträge im HA-Recorder.** „Datenqualitaet je Statusblock“, „Luefterstufe Datenbasis“ und „Profil Datenstatus“ zeigen kein Alter in Sekunden mehr, nur noch `fehlt` / `frisch` / `veraltet`. Bisher änderte der mitlaufende Sekundenzähler den Text bei der sekündlichen Aktualisierung jedes Mal, und Home Assistant speicherte jede Sekunde eine neue Zeile (in der Praxis 1,2 bis 1,8 Mio. Zeilen, 330 bis 500 MB je Sensor). Jetzt ändert sich der Text nur, wenn ein Block zwischen frisch und veraltet wechselt oder sich ein Wert ändert.

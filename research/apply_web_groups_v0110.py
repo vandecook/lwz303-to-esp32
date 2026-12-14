@@ -59,7 +59,7 @@ ASSIGN = {
     "lwz_heating_config": [
         "heating_day_setpoint", "heating_night_setpoint", "p01-p12_p03_room_temp_standby",
         "p01-p12_p10_h_c_temp_manual", "hc1_gradient", "hc1_low_end", "hc1_room_influence",
-        *P(3, 10, 19, 31, 49, 50, 54, 55, 56, 57, 58, 59, 78, 79), "parameter_p78_setting",
+        *P(3, 10, 19, 31, 49, 50, 54, 55, 56, 57, 58, 59, 78, 79), "parameter_p78_setting", "parameter_p47_setting",
         "heating_weekly_program_hc1", "heating_weekly_program_hc2",
     ],
     "lwz_profiles": [

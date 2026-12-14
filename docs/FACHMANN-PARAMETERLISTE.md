@@ -101,5 +101,5 @@ Auffällig: Bei P21/P22 sind in Spalte B und C die Werkseinstellungen der SOL-Va
 
 - Anzeige von `parameter_p84_solar` als P83 bezeichnen (Schlüssel/ID unverändert).
 - Eingabegrenzen P37–P42: Festlegung 08.12.2026 nur Obergrenze 230 m³/h, umgesetzt in v0.11.1 ([Roadmap](../ROADMAP.md)). Keine Untergrenze 80, weil die Anlage P37/P40 = 75 m³/h hält.
-- Fehlende Lesebereiche (P17, P59, P70–P74, P75, P81–P84) aus der Fachmann-Liste in den Katalog übernehmen, mit Quellenangabe statt FHEM.
+- Erledigt in v0.12.0: Fehlende Lesebereiche und Einheiten (P17, P30, P59, P70–P75, P81–P84) stehen jetzt aus der Fachmann-Liste im Katalog (`research/prepare_v070.py`, Tabelle `FACHMANN`). Ergänzt wurden: P82 min (Handbuch S. 15), P81 K, P83 °C, P59 min, P73 Tage, P74 K/Tag, P71/P72 °C. Die Einheiten stehen bisher nur in der Fachmann-Liste, nicht im Katalog.
 - Aktuell gelesene Werte mit Spalte C vergleichen; P26–P28 am Bedienteil prüfen.

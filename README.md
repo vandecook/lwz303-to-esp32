@@ -1,4 +1,4 @@
-# LWZ303 to ESP32 – v0.11.2
+# LWZ303 to ESP32 – v0.12.0
 
 ## Zweck des Projekts
 
@@ -24,6 +24,8 @@ Die Implementierung nutzt Informationen aus dem Projekt von **Robert Penz** sowi
 - [FHEM: 00_THZ.pm, verwendete Referenzrevision](https://github.com/mhop/fhem-mirror/blob/0178ba5567d8b203db51215d29406454f1c7d001/fhem/FHEM/00_THZ.pm) – Decoder, Datenfelder, Skalierungen und Schreibverfahren. Eine unveränderte Kopie mit Lizenz und Herkunftsnachweis ist als [Dokumentationsreferenz](docs/references/README.md) im Paket enthalten.
 
 ## Aktueller Funktionsstand
+
+**v0.12.0:** P47 Verdichter-Wiederanlaufverzögerung ist einstellbar (neues Feld „P47 Verdichter Wiederanlaufverzoegerung einstellen“, 0–20 min; damit 33 einstellbare Parameter). Bereiche und Einheiten der nur lesbaren Felder P17, P30, P59, P70–P75 und P81–P84 aus der Fachmann-Liste ergänzt. Alle 265 Entitäten haben im Geräteweb eine Erklärzeile.
 
 **v0.11.2:** „Datenqualitaet je Statusblock“, „Luefterstufe Datenbasis“ und „Profil Datenstatus“ zeigen kein Alter in Sekunden mehr, nur noch fehlt/frisch/veraltet. Dadurch speichert der Home-Assistant-Recorder nicht mehr jede Sekunde eine neue Zeile.
 

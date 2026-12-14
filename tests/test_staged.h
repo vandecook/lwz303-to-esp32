@@ -144,5 +144,32 @@ void staged_tests() {
     assert(shown.state == -5.0f && setting.state == -5.0f);
     assert(t.tx.empty());
   }
-  std::cout << "PASS v0.10: staged parameter changes, multi-step edits, one SET per block, no-op blocks, failure handling, discard, signed P78\n";
+  {
+    // 0.12.0: P47 Verdichter-Wiederanlaufverzoegerung (block 03, one byte, offset 8) is writable; neighbours stay intact.
+    Staged t; text_sensor::TextSensor status; sensor::Sensor shown; LWZParameterNumber setting;
+    t.set_parameter_overview(true); t.set_firmware("2.16"); t.set_device_model("SOL");
+    t.set_write_status_text_sensor(&status);
+    t.set_parameter_sensor(47, &shown); setting.set_parent(&t, 47); t.set_parameter_number(47, &setting);
+    std::vector<uint8_t> b03(10, 0x11); b03[8] = 0; b03[9] = 60;  // P47 0 min, P48 60 % (neighbour)
+    t.parse_frame_(0x03, frame(0x03, b03));
+    assert(shown.state == 0.0f && setting.state == 0.0f);
+    t.set_writes_enabled(true);
+    number::Number *n = &setting;
+    n->control(21.0f);  // Above the manufacturer range 0..20: rejected.
+    assert(t.staged_.empty());
+    n->control(20.0f);
+    assert(t.staged_.size() == 1 && t.staged_summary() == "1 geaendert: P47=20");
+    assert(t.commit_staged() && t.write_command_ == 0x03);
+    t.write_response_(frame(0x03, b03));
+    auto want03 = b03; want03[8] = 20;
+    assert(t.write_stage_ == Staged::WriteStage::SET && t.write_expected_ == want03);
+    t.write_response_(frame(0x03, {}));
+    t.write_response_(frame(0x03, want03));
+    assert(t.write_stage_ == Staged::WriteStage::NONE && t.staged_.empty());
+    assert(status.state.find("verified:") == 0);
+    t.parse_frame_(0x03, frame(0x03, want03));
+    assert(shown.state == 20.0f && setting.state == 20.0f);
+    assert(t.tx.empty());
+  }
+  std::cout << "PASS v0.10: staged parameter changes, multi-step edits, one SET per block, no-op blocks, failure handling, discard, signed P78, P47 block 03\n";
 }

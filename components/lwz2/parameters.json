@@ -1,7 +1,7 @@
 {
   "version": "0.7.0",
   "source": "docs/references/fhem/00_THZ.pm",
-  "source_sha256": "7ab582c705f941c6cc8c09fb4c26e607f8346bfd781aa5d6031d89b0ba8ae1ee",
+  "source_sha256": "7ff8432d2d379ddcdcd98258514cef83200e90c7e1aa1bf081267a5080cfc476",
   "parameters": [
     {
       "id": 1,
@@ -355,7 +355,7 @@
       "writable": false,
       "legacy": false,
       "min": 0,
-      "max": 10,
+      "max": 20,
       "step": 0.1,
       "unit": "K",
       "sol_only": false
@@ -627,7 +627,7 @@
       "minimum_214": 23,
       "writable": false,
       "legacy": false,
-      "min": 10,
+      "min": 1,
       "max": 999,
       "step": 1.0,
       "unit": "Kmin",
@@ -982,13 +982,14 @@
       "signed": false,
       "minimum": 10,
       "minimum_214": 10,
-      "writable": false,
+      "writable": true,
       "legacy": false,
       "min": 0,
       "max": 20,
       "step": 1.0,
       "unit": "min",
-      "sol_only": false
+      "sol_only": false,
+      "setting_key": "parameter_p47_setting"
     },
     {
       "id": 48,
@@ -1174,9 +1175,9 @@
       "writable": false,
       "legacy": false,
       "min": 0,
-      "max": 0,
+      "max": 300,
       "step": 1.0,
-      "unit": "",
+      "unit": "min",
       "sol_only": false
     },
     {
@@ -1195,7 +1196,7 @@
       "writable": false,
       "legacy": false,
       "min": 0,
-      "max": 0,
+      "max": 1,
       "step": 1.0,
       "unit": "",
       "sol_only": false
@@ -1215,10 +1216,10 @@
       "minimum_214": 9,
       "writable": false,
       "legacy": false,
-      "min": 0,
-      "max": 0,
+      "min": 20,
+      "max": 40,
       "step": 0.1,
-      "unit": "",
+      "unit": "°C",
       "sol_only": false
     },
     {
@@ -1236,10 +1237,10 @@
       "minimum_214": 9,
       "writable": false,
       "legacy": false,
-      "min": 0,
-      "max": 0,
+      "min": 25,
+      "max": 50,
       "step": 0.1,
-      "unit": "",
+      "unit": "°C",
       "sol_only": false
     },
     {
@@ -1258,9 +1259,9 @@
       "writable": false,
       "legacy": false,
       "min": 0,
-      "max": 0,
+      "max": 5,
       "step": 1.0,
-      "unit": "",
+      "unit": "Tage",
       "sol_only": false
     },
     {
@@ -1278,10 +1279,10 @@
       "minimum_214": 9,
       "writable": false,
       "legacy": false,
-      "min": 0,
-      "max": 0,
+      "min": 1,
+      "max": 10,
       "step": 0.1,
-      "unit": "",
+      "unit": "K/Tag",
       "sol_only": false
     },
     {
@@ -1300,7 +1301,7 @@
       "writable": false,
       "legacy": false,
       "min": 0,
-      "max": 1,
+      "max": 2,
       "step": 1.0,
       "unit": "",
       "sol_only": false
@@ -1330,7 +1331,6 @@
       "id": 78,
       "number": 78,
       "key": "parameter_p78",
-      "setting_key": "parameter_p78_setting",
       "label": "Bivalenzpunkt",
       "source": "p78DualModePoint",
       "block": "06",
@@ -1346,7 +1346,8 @@
       "max": 20,
       "step": 0.1,
       "unit": "°C",
-      "sol_only": false
+      "sol_only": false,
+      "setting_key": "parameter_p78_setting"
     },
     {
       "id": 79,
@@ -1405,10 +1406,10 @@
       "minimum_214": 10,
       "writable": false,
       "legacy": false,
-      "min": 0,
-      "max": 0,
+      "min": 2,
+      "max": 15,
       "step": 0.1,
-      "unit": "",
+      "unit": "K",
       "sol_only": true
     },
     {
@@ -1427,9 +1428,9 @@
       "writable": false,
       "legacy": false,
       "min": 0,
-      "max": 0,
+      "max": 500,
       "step": 1.0,
-      "unit": "",
+      "unit": "min",
       "sol_only": true
     },
     {
@@ -1448,7 +1449,7 @@
       "writable": false,
       "legacy": false,
       "min": 0,
-      "max": 0,
+      "max": 1,
       "step": 1.0,
       "unit": "",
       "sol_only": false
@@ -1469,9 +1470,9 @@
       "writable": false,
       "legacy": false,
       "min": 0,
-      "max": 0,
+      "max": 70,
       "step": 0.1,
-      "unit": "",
+      "unit": "°C",
       "sol_only": true
     }
   ],

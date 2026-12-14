@@ -44,6 +44,7 @@ Die Bearbeitung der Wochenprogramme und die HA-Auswertungen bleiben geplant.
 | **0.11.0** | Geräteweb nach Themen gegliedert (15 Gruppen, jede Entität zugeordnet), graue Erklärzeile und Tooltip je Parameter aus `web/entity-help.json`, WLAN-Signal/IP/SSID/MAC. HA unverändert. [Webgruppen](docs/WEBGRUPPEN-ENTWURF.md) | Lokal umgesetzt; am Gerät noch nicht geprüft. |
 | **0.11.1** | P37–P42 (Zu-/Abluft Stufe 1–3): Obergrenze der Eingabe von 250 auf **230 m³/h** gesenkt (Fachmann-Parameterliste S. 20, LWZ 303 i/SOL). Untergrenze bleibt 60, weil die Anlage 75 m³/h hält und unter der Herstellerangabe 80 liegt. Die Grenze steht im Katalog `parameters.json` und in `parameters.h` (Ausnahme in `research/prepare_v070.py` festgehalten) und gilt damit für die Einstellfelder und die Prüfung in `stage_parameter`. Einschränkung: Die Modellauswahl trennt 303 SOL und 403 SOL nicht, 403 SOL (Hersteller bis 280) kann über 230 nicht mehr setzen. [Abgleich](docs/FACHMANN-PARAMETERLISTE.md) | Lokal umgesetzt 09.12.2026; Gerätetest offen. |
 | **0.11.2** | Recorder-Last: „Datenqualitaet je Statusblock“ (`data_quality`), „Luefterstufe Datenbasis“ (`fan_stage_diagnostics`) und „Profil Datenstatus“ (`profile_data_status`) ohne Alter in Sekunden. Der Zähler änderte den Text jede Sekunde, HA speicherte je Sensor 1,2–1,8 Mio. Zeilen. `data_quality` wird nur bei Änderung gesendet. Entitäten unverändert. | Lokal umgesetzt 10.12.2026; Gerätetest offen. |
+| **0.12.0** | P47 Verdichter-Wiederanlaufverzögerung (Block `03`, 0–20 min) einstellbar, neues Feld „P47 Verdichter Wiederanlaufverzoegerung einstellen“, gesammeltes Schreiben wie P78; Bereiche und Einheiten der nur lesbaren Felder P17, P30, P59, P70–P75, P81–P84 aus der Fachmann-Liste im Katalog; Erklärtexte im Geräteweb für alle 265 Entitäten. 33 einstellbare Parameter. | Lokal umgesetzt 14.12.2026; Python-Tests, Konfigurationsprüfung und ESP32-C3-Build (siehe Übergabe). C++-Hosttests nur in CI (lokal kein Compiler). Gerätetest offen: P47 auf 20 setzen, Rücklesen am Display prüfen. |
 | **0.xx** | Wochenprogramme in Home Assistant bearbeiten, validieren, dauerhaft in die LWZ schreiben und zurücklesen. | Geplant. |
 
 ## Offene Punkte (ohne Versionszuordnung)
@@ -66,6 +67,8 @@ Stand 25.11.2026. Die Punkte sind gesammelt, aber bewusst noch keiner Version zu
 **Decoder und Quellen**
 
 - **FW 2.16:** Ersatzoffsets für die sHC1-Innentemperatur sowie je zwei Ist-/Soll-Drehzahlen aus `E8` fehlen. [Decodergrenzen](docs/DECODER-FW2.16.md)
+- **Filtertausch (vorgemerkt 14.12.2026):** Anzeige „Filtertausch“ für die Wartungsanzeige „FILt“ (Handbuch S. 25, zurückgesetzt mit der Reset-Taste am Schaltkasten). Als Text- oder Binärsensor in HA und im Geräteweb. Quelle offen: FHEM kennt `filterBoth`/`filterUp`/`filterDown` nur im Register `0A0176` einer neueren Protokollgeneration; ein 2.x-Block für FW 2.16 ist nicht belegt und müsste am Gerät gesucht werden (Statusbits, solange FILt am Display steht, mit dem Zustand ohne Meldung vergleichen). Zugehörig: Schwelle „Volumenstrom Filterwechsel“ (Block `04`, FHEM `VolumeFlowFilterReplacement`).
+- **P89 Warmwasserbereitungsmodus (vorgemerkt 14.12.2026):** Steht laut handschriftlichen Anlagenwerten auf 1 („nur mit Wärmepumpe“). Dann kann die LWZ P04/P05/P06 selbst ändern. Weder lesbar noch im Katalog; Block und Offset sind nicht belegt.
 - **P86:** Kein belegter 2.x-Zugriff. `0A05A3` aus einer neueren Protokollgeneration wird ohne Nachweis nicht verwendet.
 - **Betriebsdaten:** Belegte Quellen für einen echten Verdichterstartzähler und Zusatzheizungsstunden bestimmen.
 - **Plausibilitätsprüfungen:** Geprüfte Sensoren, Grenzen, Änderungsraten und Mindestdauern festlegen.
@@ -75,7 +78,7 @@ Stand 25.11.2026. Die Punkte sind gesammelt, aber bewusst noch keiner Version zu
 
 **Funktionen**
 
-- **Geräteweb:** Erklärtexte bei Bedarf auf weitere Status- und Diagnosewerte ausweiten; heute 144 Texte. Die Stundenzähler sind wie bisher standardmäßig ausgeblendet; die Gruppe „Statistik“ erscheint deshalb erst über „Show All“.
+- **Geräteweb:** Seit v0.12.0 haben alle 265 Entitäten einen Erklärtext; neue Entitäten brauchen einen Eintrag in `web/entity-help.json`. Die Stundenzähler sind wie bisher standardmäßig ausgeblendet; die Gruppe „Statistik“ erscheint deshalb erst über „Show All“.
 
 - **Manuelles Aktualisieren per Button:** in v0.9.0 umgesetzt („Parameter jetzt aktualisieren“, „Messwerte jetzt aktualisieren“, Status „Manuelle Aktualisierung“).
 - **Wochenprogramme bearbeiten und schreiben:** Umfang siehe [v0.xx](#v0xx---alle-wochenprogramme-lesen-und-schreiben).

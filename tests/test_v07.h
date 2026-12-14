@@ -64,7 +64,7 @@ void v07_tests() {
       assert(t.tx.empty()); // Unit-level decisions themselves send no UART frames.
       writes++;
     }
-    assert(writes==32);
+    assert(writes==33);
   }
   {
     Params t; t.set_parameter_overview(true); t.set_device_model("SOL");
@@ -213,5 +213,5 @@ void v07_tests() {
     assert(t.parameter_due_[0]==due03);
     fake_millis=previous;  // Later fixtures assume an early boot clock.
   }
-  std::cout << "PASS v0.7: 32 parameter writers x4 layouts, retained fields, ranges, short reads, ACK loss/readback, model gates, polling and signed values\n";
+  std::cout << "PASS v0.7: 33 parameter writers x4 layouts, retained fields, ranges, short reads, ACK loss/readback, model gates, polling and signed values\n";
 }
