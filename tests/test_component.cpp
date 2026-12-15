@@ -12,6 +12,12 @@ struct Test : LWZ2Component {
   using LWZ2Component::parse_fb_;
   using LWZ2Component::parse_frame_;
   using LWZ2Component::current_command_;
+  using LWZ2Component::fd_retry_;
+  using LWZ2Component::sign_extend_;
+  using LWZ2Component::fd_failures_;
+  using LWZ2Component::fd_retry_at_ms_;
+  using LWZ2Component::finalize_failure_;
+  using LWZ2Component::attempt_;
   using LWZ2Component::state_;
   using LWZ2Component::successes_;
   using LWZ2Component::timeouts_;
@@ -180,6 +186,25 @@ int main() {
   t.rx.push_back(0x10);t.rx.push_back(3);t.loop();
   assert(t.successes_==1 && updated.state=="boot+0s");
   auto count=t.tx.size(); t.loop();assert(t.tx.size()==count);
+  // 0.14.0: a failed FD probe is retried after 60 s, at most five times in a row.
+  {
+    Test f; text_sensor::TextSensor fw; f.set_firmware_version_text_sensor(&fw); f.setup();
+    f.firmware_pending_=false; f.config_pending_=false; f.fd_failures_=0;
+    for (unsigned i=0;i<5;i++) {
+      f.current_command_=0xFD; f.attempt_=3; f.finalize_failure_("test");
+      assert(f.fd_retry_ == (i<4));
+    }
+    assert(fw.state.find("aufgegeben")!=std::string::npos);
+    f.fd_failures_=0; f.current_command_=0xFD; f.finalize_failure_("test");
+    assert(f.fd_retry_ && fw.state.find("neuer Versuch")!=std::string::npos);
+    assert(f.fd_retry_at_ms_-fake_millis==60000);
+    const auto saved=fake_millis; fake_millis+=60001; f.loop();
+    assert(!f.fd_retry_ && f.current_command_==0xFD && f.state_==CommState::WAIT_WAKE_ACK);
+    fake_millis=saved;
+  }
+  // 0.14.0: signed fields keep their sign at one-byte width, too.
+  assert(Test::sign_extend_(0xFE,1)==-2 && Test::sign_extend_(0x7F,1)==127 && Test::sign_extend_(0x80,1)==-128);
+  assert(Test::sign_extend_(0xFF9C,2)==-100 && Test::sign_extend_(0x00FE,2)==254);
   // A queued request must wait a full second after the completed response.
   {
     Test pace; pace.setup(); pace.loop(); assert(pace.current_command_==5);

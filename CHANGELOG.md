@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.0 - 2026-12-15
+
+- **Fehlgeschlagenes Lesen beim Schreiben ändert die Anzeige nicht mehr.** Schlägt das frische Lesen eines Blocks vor dem SET fehl (z. B. dreimal Timeout), bleiben die Änderungen dieses Blocks vorgemerkt, der Vorgang stoppt und der Schreibstatus nennt „nothing sent to the LWZ“. Bisher wurden die Vormerkungen verworfen, die Einstellfelder zeigten aber weiter den nicht geschriebenen Wert (bis zum nächsten regulären Lesen, bis zu 60 Minuten). Nach einem gesendeten SET mit fehlgeschlagenem Rücklesen bleibt es wie bisher: Vormerkung weg, Anzeige zeigt den Gerätewert.
+- **„Letzter Erfolg seit Boot“ ändert sich höchstens einmal je Minute** und zeigt `boot+<Minuten>min` statt Sekunden. Der Text änderte sich zuvor bei jeder erfolgreichen Abfrage (etwa im Sekundentakt) und erzeugte denselben Recorder-Zuwachs wie die in 0.11.2 behobenen Sensoren. Entität, Name und ID unverändert; Erklärtext angepasst.
+- **Firmwareabfrage (`FD`) wird wiederholt.** Schlägt sie fehl, folgt alle 60 Sekunden ein neuer Versuch, höchstens fünf in Folge. Danach steht „aufgegeben“ im Sensor „Abgefragte Firmware“; der Button zum erneuten Lesen setzt den Zähler zurück.
+- **Vorzeichen bei Ein-Byte-Feldern.** Vorzeichenbehaftete Parameter- und Statusfelder mit einem Byte (0xFE = −2) werden korrekt gelesen. Heute gibt es kein solches Feld im Katalog; das ist eine Absicherung (Test mit der Hilfsfunktion).
+- **Toter Code entfernt:** `request_parameter` und der zugehörige Schreibzweig. Alle Parameter laufen über Vormerken und gesammeltes Schreiben (`stage_parameter`, `commit_staged`). Die Tests wurden darauf umgestellt, die Grenzfälle bleiben abgedeckt.
+- **`PACKAGE-SHA256.json` und die alten Paketskripte (`research/package_v06*.py`, `package_v070.py`) entfernt.** Die Prüfsummen stimmten seit 0.6 nicht mehr und wurden nirgends geprüft; die Integrität liefert Git.
+- Geprüft: 14 Python-Tests, alle C++-Hosttests (Zig 0.17.1), Konfigurationsprüfung beider lokalen YAMLs, ESP32-C3-Build der Hauptkonfiguration (61,5 % Flash). Am Gerät noch nicht geprüft.
+
 ## 0.12.2 - 2026-12-14
 
 - **P34 einstellbar** (neues Feld „P34 Warmwasser Zusatzheizung Temperaturgrenze einstellen“, −10 bis 10 °C, Schritt 0,1). P34 ist die Außentemperatur, unter der die elektrische Nacherwärmung bei der Warmwasserbereitung sofort ohne Wartezeit (P33) mithilft; Standard −10 °C. Block `07`, Offset 2, zwei Byte vorzeichenbehaftet (wie P78); Vormerken, gesammeltes Schreiben und Rücklesen wie bei allen Einstellfeldern. Der Sensor „P34 …“ bleibt. Damit sind 34 Parameter einstellbar.

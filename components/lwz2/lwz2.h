@@ -45,7 +45,6 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   void set_parameter_sensor(uint8_t id, sensor::Sensor *s) { parameter_sensors_[id] = s; }
   void set_parameters_status(text_sensor::TextSensor *s) { parameters_status_ = s; }
   void set_parameters_valid(binary_sensor::BinarySensor *s) { parameters_valid_ = s; }
-  bool request_parameter(uint8_t id, float value);
   void set_device_model(const std::string &v);
   void set_fan_speed_source(const std::string &v);
   void set_diagnostic_max_age(uint32_t v) { diagnostic_max_age_ms_ = v; }
@@ -81,7 +80,7 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   void set_write_status_text_sensor(text_sensor::TextSensor *s) { write_status_ = s; }
   // Staged writes: number entities only collect changes (by P number). commit_staged() writes
   // them block by block: fresh GET, all staged fields of the block replaced, one SET, readback.
-  // Unchanged parameters are never sent from the cache. request_*() stay the direct single path.
+  // Unchanged parameters are never sent from the cache. request_setpoint/heating_curve/fan_stage/clock_shift stay direct single paths.
   bool stage_parameter(uint8_t id, float value);
   bool commit_staged();
   void discard_staged();
@@ -290,7 +289,6 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   binary_sensor::BinarySensor *parameters_valid_{nullptr};
   uint32_t parameter_due_[7]{};
   size_t parameter_lengths_[256]{};
-  int16_t write_parameter_{-1};
   const ParameterRule *parameter_rule_(uint8_t id) const;
   ParameterRule parameter_layout_(const ParameterRule &r) const;
   bool parameter_supported_(const ParameterRule &r) const;
@@ -386,6 +384,12 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   bool trigger_compressor_{true}, trigger_heating_{true}, trigger_dhw_{true};
   bool compressor_{false}, heating_{false}, dhw_{false};
   bool config_pending_{true}, firmware_pending_{true};
+  static constexpr uint32_t FD_RETRY_MS = 60000;
+  static constexpr uint8_t FD_MAX_FAILURES = 5;
+  bool fd_retry_{false};
+  uint8_t fd_failures_{0};
+  uint32_t fd_retry_at_ms_{0};
+  std::string last_success_text_;
   void publish_diagnostics_();
   void reschedule_poll_() {
     // Restoring controls at boot must not postpone the first live-data poll.
@@ -451,6 +455,8 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   static int16_t be16s_(const uint8_t *p);
   static uint16_t be16u_(const uint8_t *p);
   static float temp10_(const uint8_t *p);
+  // Two's complement of a field that is one or two bytes wide (a one-byte 0xFE is -2, not 254).
+  static int16_t sign_extend_(uint16_t raw, unsigned bytes) { return bytes == 1 ? int16_t(int8_t(raw & 0xFF)) : int16_t(raw); }
   static bool time_reached_(uint32_t now, uint32_t target) { return static_cast<int32_t>(now - target) >= 0; }
 
 #define LWZ2_SENSOR_MEMBER(name) sensor::Sensor *name##_sensor_{nullptr};

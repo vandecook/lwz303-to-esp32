@@ -107,6 +107,12 @@ void staged_tests() {
     assert(t.commit_staged());
     t.write_response_(frame(0x05, std::vector<uint8_t>(5)));
     assert(status.state.find("rejected:") == 0 && t.staged_.count(13) && std::abs(gradient.state - 0.7f) < 0.001f);
+    // 0.14.0: a read that fails before any SET keeps the block staged; the shown value stays consistent.
+    assert(t.commit_staged());
+    t.write_failed_("test read timeout");
+    assert(t.write_stage_ == Staged::WriteStage::NONE && !t.batch_active_ && t.staged_.count(13));
+    assert(status.state.find("FAILED:") == 0 && status.state.find("nothing sent to the LWZ") != std::string::npos);
+    assert(std::abs(gradient.state - 0.7f) < 0.001f && t.staged_summary().find("P13") != std::string::npos);
     // Discard restores the value shown before staging (the device already held 0.5).
     t.discard_staged();
     assert(t.staged_.empty() && std::abs(gradient.state - 0.5f) < 0.001f);

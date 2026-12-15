@@ -48,7 +48,7 @@ float LWZ2Component::selected_value_(const SelectedField &r, const uint8_t *data
   if (r.length == 1) raw = (data[offset] >> (r.position % 2 ? 0 : 4)) & 15;
   else for (size_t i = 0; i < r.length / 2; i++) raw = (raw << 8) | data[offset + i];
   if (r.mode == FieldMode::BIT) return (raw >> r.bit) & 1;
-  if (r.mode == FieldMode::SIGNED) return static_cast<int16_t>(raw) / r.divisor;
+  if (r.mode == FieldMode::SIGNED) return sign_extend_(static_cast<uint16_t>(raw), r.length == 2 ? 1 : 2) / r.divisor;
   return raw / r.divisor;
 }
 
@@ -177,6 +177,8 @@ void LWZ2Component::publish_write_status_(const std::string &status) {
 }
 
 void LWZ2Component::finish_write_(const std::string &status) {
+  // A SET reached (or may have reached) the LWZ only from stage SET on; before that nothing was changed there.
+  const bool set_sent = write_stage_ == WriteStage::SET || write_stage_ == WriteStage::VERIFY;
   profiles_finish_(status.rfind("verified:", 0) == 0);
   if (write_command_ == 0xFC) {
     if (status.rfind("verified:", 0) == 0 && pending_clock_mode_ >= 0) {
@@ -188,28 +190,27 @@ void LWZ2Component::finish_write_(const std::string &status) {
   }
   publish_write_status_(status);
   write_stage_ = WriteStage::NONE;
-  write_parameter_ = -1;
   sending_set_ = false;
   write_expected_.clear();
   if (!batch_block_) return;
   batch_block_ = false;
   const bool verified = status.rfind("verified:", 0) == 0;
   const bool failed = status.rfind("FAILED", 0) == 0;
-  if (verified || failed) {
-    // Verified: done. Failed: the readback already shows the device values; never retried automatically.
+  if (verified || (failed && set_sent)) {
+    // Verified: done. Failed after a SET: the readback already shows the device values; never retried automatically.
     for (auto it = staged_.begin(); it != staged_.end();) {
       const auto *base = parameter_rule_(it->first);
       if (base && parameter_layout_(*base).command == write_command_) {
         staged_original_.erase(it->first); it = staged_.erase(it);
       } else ++it;
     }
-  } else staged_republish_(write_command_);  // No SET was sent: the block stays staged.
+  } else staged_republish_(write_command_);  // No SET was sent (also after a failed read): the block stays staged.
   if (verified) {
     if (status.find("no SET") != std::string::npos) batch_unchanged_++; else batch_written_++;
     if (batch_active_) { batch_next_(); return; }
   }
   batch_active_ = false;
-  publish_write_status_(status + "; batch stopped, " + std::to_string(staged_.size()) + " staged change(s) kept");
+  publish_write_status_(status + (failed && !set_sent ? "; nothing sent to the LWZ" : "") + "; batch stopped, " + std::to_string(staged_.size()) + " staged change(s) kept");
 }
 
 bool LWZ2Component::request_setpoint(uint8_t index, float value) {
@@ -274,16 +275,6 @@ void LWZ2Component::write_response_(const std::vector<uint8_t> &frame) {
         write_expected_[r.offset + r.length - 1] = raw & 255;
       }
       if (write_expected_ == data) { finish_write_("verified: block already holds the staged values; no SET sent"); return; }
-    } else if (write_parameter_ >= 0) {
-      const auto *base = parameter_rule_(write_parameter_);
-      if (!base || !parameter_supported_(*base)) { finish_write_("rejected: parameter model changed"); return; }
-      const auto r = parameter_layout_(*base);
-      if (data.size() < r.minimum || data.size() > 128) {
-        finish_write_("rejected: incomplete parameter block"); return;
-      }
-      const uint16_t raw = static_cast<uint16_t>(std::lround(write_value_ * r.divisor));
-      if (r.length == 2) write_expected_[r.offset] = raw >> 8;
-      write_expected_[r.offset+r.length-1] = raw & 255;
     } else if (write_command_ == 0x17) {
       if (data.size() < 20 || data.size() > 128) { finish_write_("rejected: incomplete parameter block"); return; }
       if (write_index_ < 4) {

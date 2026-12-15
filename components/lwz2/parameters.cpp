@@ -40,7 +40,7 @@ void LWZ2Component::parameters_parse_(uint8_t command, const uint8_t *data, size
     if (supported && len < size_t(r.offset + r.length)) continue;
     uint16_t raw = 0;
     if (supported) for (uint8_t i=0; i<r.length; i++) raw = (raw << 8) | data[r.offset+i];
-    const float value = !supported ? NAN : (r.is_signed ? float(int16_t(raw)) : float(raw)) / r.divisor;
+    const float value = !supported ? NAN : (r.is_signed ? float(sign_extend_(raw, r.length)) : float(raw)) / r.divisor;
     auto n = parameter_numbers_.find(r.id);
     if (n != parameter_numbers_.end()) n->second->publish_state(value);
     auto s = parameter_sensors_.find(r.id);
@@ -75,23 +75,6 @@ void LWZ2Component::parameters_result_(uint8_t command) {
   for (unsigned i=0; i<7; i++) if (command == PARAMETER_COMMANDS[i])
     parameter_due_[i] = millis() + config_interval_ms_;
 }
-bool LWZ2Component::request_parameter(uint8_t id, float value) {
-  const auto *base = parameter_rule_(id);
-  if (!parameters_enabled_ || !base || !base->writable || !parameter_supported_(*base) ||
-      !writes_enabled_ || write_stage_ != WriteStage::NONE || !std::isfinite(value)) {
-    publish_write_status_("rejected: parameter unavailable, disabled, busy or invalid"); return false;
-  }
-  const auto r = parameter_layout_(*base);
-  const float scaled = value * r.divisor;
-  if (value < r.lower || value > r.upper || std::fabs(scaled - std::round(scaled)) > 0.001f ||
-      !raw_fits_(r, scaled)) {
-    publish_write_status_("rejected: parameter range or step"); return false;
-  }
-  write_parameter_ = id; write_value_ = value; write_command_ = r.command;
-  write_stage_ = WriteStage::READ;
-  publish_write_status_("pending: fresh parameter block read"); return true;
-}
-
 bool LWZ2Component::raw_fits_(const ParameterRule &r, float scaled) {
   // Signed fields (P78) are sent as two's complement; the cast to uint16_t at write time wraps.
   if (r.is_signed) return scaled >= (r.length == 1 ? -128 : -32768) && scaled <= (r.length == 1 ? 127 : 32767);
@@ -180,7 +163,7 @@ bool LWZ2Component::batch_next_() {
     if (base && parameter_layout_(*base).command == command) count++;
   }
   char hex[3]; std::snprintf(hex, sizeof(hex), "%02X", command);
-  write_command_ = command; write_parameter_ = -1; write_index_ = 0; clock_shift_ = 0;
+  write_command_ = command; write_index_ = 0; clock_shift_ = 0;
   batch_block_ = true; write_stage_ = WriteStage::READ;
   publish_write_status_(std::string("pending: fresh read of block ") + hex + " for " + std::to_string(count) +
                         " staged change(s)");

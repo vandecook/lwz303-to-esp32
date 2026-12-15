@@ -246,7 +246,7 @@
   "Fehlgeschlagene Abfragen": ["Anzahl endgültig fehlgeschlagener Abfragen.", "Einzelne Wiederholungen (Retries) sind normal."],
   "Timeouts": ["Anzahl Zeitüberschreitungen, in denen die LWZ nicht antwortete."],
   "Retries": ["Anzahl wiederholter Abfragen nach einem Fehlversuch.", "Höchstens drei Versuche je Abfrage."],
-  "Letzter Erfolg seit Boot": ["Zeitpunkt der letzten erfolgreichen Abfrage, in Sekunden nach dem ESP-Start."],
+  "Letzter Erfolg seit Boot": ["Zeitpunkt der letzten erfolgreichen Abfrage, in Minuten nach dem ESP-Start (höchstens einmal je Minute aktualisiert)."],
   "HK1 aktualisiert seit Boot": ["Zeitpunkt der letzten Aktualisierung der Heizkurvenwerte, in Sekunden nach dem ESP-Start."],
   "Heizungsanforderung Rohcode": ["Rohcode der Heizungsanforderung.", "Für die Diagnose."],
   "Warmwasseranforderung Rohcode": ["Rohcode der Warmwasseranforderung.", "Für die Diagnose."],

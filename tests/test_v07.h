@@ -15,6 +15,8 @@ void v07_tests() {
     using LWZ2Component::parameter_due_;
     using LWZ2Component::config_interval_ms_;
     using LWZ2Component::mark_success_;
+    // The only production write path: stage the value, then write the staged block.
+    bool request_parameter(uint8_t id, float value) { return stage_parameter(id, value) && commit_staged(); }
   };
   for (const auto *profile : {"2.06","2.14","2.14j","2.16"}) {
     unsigned writes=0;
@@ -31,7 +33,11 @@ void v07_tests() {
       assert(!t.request_parameter(base.id,base.upper+base.step));
       assert(!t.request_parameter(base.id,base.lower+base.step/2));
       const auto r=t.parameter_layout_(base);
-      for (float value : {r.lower,r.upper}) {
+      // The dedicated controls keep narrower UI limits than the parameter table.
+      float low=r.lower,high=r.upper;
+      if(r.id==1||r.id==2){low=15;high=25;}else if(r.id==4||r.id==5){low=35;high=55;}
+      else if(r.id==13)high=1;else if(r.id==14)high=5;
+      for (float value : {low,high}) {
         assert(t.request_parameter(r.id,value));
         assert(!t.request_parameter(r.id,value)); // Never replace a pending write.
         t.set_firmware("2.06"); // Decoder change must not alter an in-flight layout.
@@ -50,12 +56,12 @@ void v07_tests() {
         assert(t.write_stage_==Params::WriteStage::NONE && status.state.find("verified:")==0);
       }
       // Partial reads never create a SET, even when the target byte is present.
-      assert(t.request_parameter(r.id,r.lower));
+      assert(t.request_parameter(r.id,low));
       t.write_response_(frame(r.command,std::vector<uint8_t>(r.minimum-1)));
       assert(t.write_stage_==Params::WriteStage::NONE && status.state.find("rejected:")==0);
       // Lost acknowledgement is followed by a readback; mismatch never rewrites.
-      assert(t.request_parameter(r.id,r.lower));
-      t.write_response_(frame(r.command,std::vector<uint8_t>(r.minimum,0)));
+      assert(t.request_parameter(r.id,low));
+      t.write_response_(frame(r.command,std::vector<uint8_t>(r.minimum,0x55)));  // Never equal to a valid target.
       t.write_failed_("test ACK loss");
       assert(t.write_stage_==Params::WriteStage::VERIFY);
       auto mismatch=t.write_expected_;mismatch.back()^=0xff;

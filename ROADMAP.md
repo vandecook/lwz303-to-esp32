@@ -47,6 +47,7 @@ Die Bearbeitung der Wochenprogramme und die HA-Auswertungen bleiben geplant.
 | **0.12.0** | P47 Verdichter-Wiederanlaufverzögerung (Block `03`, 0–20 min) einstellbar, neues Feld „P47 Verdichter Wiederanlaufverzoegerung einstellen“, gesammeltes Schreiben wie P78; Bereiche und Einheiten der nur lesbaren Felder P17, P30, P59, P70–P75, P81–P84 aus der Fachmann-Liste im Katalog; Erklärtexte im Geräteweb für alle 265 Entitäten. 33 einstellbare Parameter. | Lokal umgesetzt 14.12.2026; Python-Tests, Konfigurationsprüfung und ESP32-C3-Build (siehe Übergabe). C++-Hosttests nur in CI (lokal kein Compiler). Gerätetest offen: P47 auf 20 setzen, Rücklesen am Display prüfen. |
 | **0.12.1** | CI-Korrektur: Referenz-Hash im Katalog zeilenenden-unabhängig (`test_parameters`). Keine Funktionsänderung. | Lokal umgesetzt 14.12.2026; Python-Tests grün. |
 | **0.12.2** | P34 einstellbar (Block `07`, Offset 2, vorzeichenbehaftet, −10 bis 10 °C), Feld „P34 Warmwasser Zusatzheizung Temperaturgrenze einstellen“; 34 einstellbare Parameter. | Lokal umgesetzt 14.12.2026. Gerätetest offen: P34 auf −10 setzen und zurücklesen. |
+| **0.14.0** | Fehlerpfad beim gesammelten Schreiben (Lesefehler hält Vormerkung, Anzeige bleibt konsistent), „Letzter Erfolg seit Boot“ im Minutentakt, FD-Abfrage mit Wiederholung, Vorzeichen bei Ein-Byte-Feldern, `request_parameter` und `PACKAGE-SHA256.json` entfernt. Keine neuen Entitäten. | Lokal umgesetzt 15.12.2026; C++-Hosttests, Python-Tests, Konfigurationsprüfung und Build grün. Gerätetest offen: RS232 beim Schreiben trennen, Anzeige und Status prüfen; Start ohne LWZ, FD-Wiederholung beobachten. |
 | **0.xx** | Wochenprogramme in Home Assistant bearbeiten, validieren, dauerhaft in die LWZ schreiben und zurücklesen. | Geplant. |
 
 ## Offene Punkte (ohne Versionszuordnung)
@@ -89,8 +90,7 @@ Stand 25.11.2026. Die Punkte sind gesammelt, aber bewusst noch keiner Version zu
 
 **Projektpflege**
 
-- **Veröffentlichung:** Git-Tags und Pakete ab 0.6.x sind noch nicht veröffentlicht. `PACKAGE-SHA256.json` entspricht nicht dem aktuellen Stand.
-- **Referenz-Hash:** `tests/test_parameters.py` meldet für `docs/references/fhem/00_THZ.pm` einen abweichenden Hash, vermutlich wegen CRLF-Zeilenenden beim Windows-Checkout (z. B. per `.gitattributes` lösen).
+- **Veröffentlichung:** Git-Tags und Pakete ab 0.6.x sind noch nicht veröffentlicht. Die veraltete `PACKAGE-SHA256.json` wurde mit 0.14.0 entfernt.
 
 ## v0.4 – Wohnraumlüftung, Geräteauswahl und sControl (lokal umgesetzt)
 

@@ -21,7 +21,7 @@ static constexpr WeeklyProgramEntities WEEKLY_PROGRAMS[]{
 };
 
 void LWZ2Component::setup() {
-  ESP_LOGI(TAG, "Starting LWZ component v0.12.2 (device FW independent of decoder profile)");
+  ESP_LOGI(TAG, "Starting LWZ component v0.14.0 (device FW independent of decoder profile)");
   parameters_invalidate_();
   this->frame_.reserve(128);
   for (auto command : {0xFB, 0xF3, 0xF4, 0xE8, 9, 0xEE, 0xFC, 0x17, 0x05, 0x0B, 0x0C, 0x0D}) {
@@ -181,7 +181,14 @@ void LWZ2Component::scheduler_() {
   if (manual_schedule_()) return;
   if (this->firmware_pending_) {
     this->firmware_pending_ = false;
+    this->fd_failures_ = 0;
+    this->fd_retry_ = false;
     // Use the source-backed 2.06 FDfirm decoder regardless of the chosen data layout.
+    this->start_transaction_(0xFD);
+    return;
+  }
+  if (this->fd_retry_ && this->time_reached_(now, this->fd_retry_at_ms_)) {
+    this->fd_retry_ = false;
     this->start_transaction_(0xFD);
     return;
   }
@@ -373,8 +380,16 @@ void LWZ2Component::finalize_failure_(const std::string &reason) {
   this->total_errors_++;
   this->consecutive_errors_++;
   this->last_error_message_ = reason;
-  if (this->current_command_ == 0xFD && this->firmware_version_text_sensor_)
-    this->firmware_version_text_sensor_->publish_state("unbekannt (FD-Abfrage fehlgeschlagen)");
+  if (this->current_command_ == 0xFD) {
+    // The firmware probe is retried every 60 s, at most FD_MAX_FAILURES times in a row.
+    const bool again = ++this->fd_failures_ < FD_MAX_FAILURES;
+    this->fd_retry_ = again;
+    this->fd_retry_at_ms_ = now + FD_RETRY_MS;
+    if (this->firmware_version_text_sensor_)
+      this->firmware_version_text_sensor_->publish_state(again ?
+          "unbekannt (FD-Abfrage fehlgeschlagen, neuer Versuch folgt)" :
+          "unbekannt (FD-Abfrage fehlgeschlagen, aufgegeben; Button zum erneuten Lesen)");
+  }
   this->state_ = CommState::IDLE;
   this->flush_rx_();
 
@@ -430,8 +445,11 @@ void LWZ2Component::mark_success_() {
   this->v03_schedule_result_(current_command_);
   this->successes_++;
   this->last_success_any_ms_ = now;
-  if (this->last_success_text_sensor_ != nullptr)
-    this->last_success_text_sensor_->publish_state("boot+" + std::to_string(now / 1000) + "s");
+  if (this->last_success_text_sensor_ != nullptr) {
+    // Minute resolution: a text that changes every second would add one HA recorder row per second.
+    const std::string text = "boot+" + std::to_string(now / 60000) + "min";
+    if (text != last_success_text_) { last_success_text_ = text; this->last_success_text_sensor_->publish_state(text); }
+  }
   if (this->current_command_ == 0x05 && this->config_updated_text_sensor_ != nullptr)
     this->config_updated_text_sensor_->publish_state("boot+" + std::to_string(now / 1000) + "s");
   this->consecutive_errors_ = 0;
