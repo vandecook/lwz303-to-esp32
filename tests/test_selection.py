@@ -12,12 +12,12 @@ class SelectionTest(unittest.TestCase):
     def test_saved_selection_is_fully_configured(self):
         manifest=json.loads((ROOT/'components/lwz2/selection.json').read_text(encoding='utf-8'))
         entities=manifest['entities']
-        self.assertEqual(len(entities),80)
+        self.assertEqual(len(entities),84)
         self.assertEqual(sum(not r['optional'] for r in entities),30)
-        self.assertEqual(sum(r['optional'] for r in entities),50)
-        self.assertEqual(len({r['id'] for r in entities}),80)
+        self.assertEqual(sum(r['optional'] for r in entities),54)
+        self.assertEqual(len({r['id'] for r in entities}),84)
         keys=[r['key'] for r in entities if r['kind']!='action']
-        self.assertEqual(len(set(keys)),78)
+        self.assertEqual(len(set(keys)),82)
         raw=(ROOT/'lwz303-sol-example.yaml').read_text(encoding='utf-8')
         raw=re.sub(r'!secret\s+\S+', '"validation-only"',raw)
         config=yaml.safe_load(raw)
@@ -79,7 +79,7 @@ class SelectionTest(unittest.TestCase):
             self.assertNotIn('fan_interval',lwz)
             profile=next(e for e in config['select'] if e.get('id')=='lwz_firmware')
             self.assertIn('2.16',profile['options'])
-            self.assertEqual(config['esphome']['project']['version'],'0.14.0')
+            self.assertEqual(config['esphome']['project']['version'],'0.15.0')
             for key,group in (('heating_weekly_program_hc1','lwz_heating_config'),('heating_weekly_program_hc2','lwz_heating_config'),
                               ('dhw_weekly_program','lwz_dhw_config'),('fan_weekly_program_1','lwz_fan_config'),
                               ('fan_weekly_program_2','lwz_fan_config'),('block_0B_fresh','lwz_communication'),

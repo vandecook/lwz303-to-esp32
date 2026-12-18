@@ -7,7 +7,7 @@ esphome:
   friendly_name: ${device_name}
   project:
     name: vandecook.lwz303-to-esp32
-    version: "0.14.0"
+    version: "0.15.0"
   min_version: 2026.10.2
   on_boot:
     priority: -100
@@ -469,6 +469,26 @@ lwz2:
     disabled_by_default: true
     web_server:
       sorting_group_id: lwz_status
+  diverter_valve_generic:
+    name: "Umschaltventil [Ref FBglob-generisch]"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: lwz_raw
+  heat_pipe_valve_generic:
+    name: "Heat-Pipe-Ventil [Ref FBglob-generisch]"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: lwz_raw
+  mixer_open_generic:
+    name: "Mischer fährt auf (Statusbit) [Ref FBglob-generisch]"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: lwz_raw
+  mixer_closed_generic:
+    name: "Mischer fährt zu (Statusbit) [Ref FBglob-generisch]"
+    disabled_by_default: true
+    web_server:
+      sorting_group_id: lwz_raw
   dhw_pump:
     name: "Warmwasserpumpe"
     web_server:

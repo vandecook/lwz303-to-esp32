@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0 - 2026-12-18
+
+- **FHEM-Referenzvarianten für Ventile und Mischer (FW 2.16).** Zusätzlich zu den bisherigen Werten gibt es vier Entitäten nach dem FHEM-Layout `FBglob` (generisch) mit Marker „[Ref FBglob-generisch]“: Umschaltventil (unteres Nibble Byte 20, Bit 3), Heat-Pipe-Ventil (Bit 2), Mischer auf (Bit 0) und Mischer zu (Bit 1). Die bisherigen Entitäten tragen für den Vergleich implizit die Referenz FBglob206/214 (Bit 2 Umschaltventil, Bit 3 Heat-Pipe-Ventil); ihre Namen bleiben aus Gründen der Entitäts-ID-Stabilität unverändert.
+- Geprüft: Zuordnung beider Varianten im Host-Test (`tests/test_component.cpp`), 14 Python-Tests. Die FHEM-Varianten für F2 (Abschnitt `F2ctrl`, Versatz 23, und `F2type`, Versatz 41) sind noch nicht umgesetzt.
+- Am Gerät noch nicht geprüft; neue Entitäten sind standardmäßig deaktiviert.
+
 ## 0.14.0 - 2026-12-15
 
 - **Fehlgeschlagenes Lesen beim Schreiben ändert die Anzeige nicht mehr.** Schlägt das frische Lesen eines Blocks vor dem SET fehl (z. B. dreimal Timeout), bleiben die Änderungen dieses Blocks vorgemerkt, der Vorgang stoppt und der Schreibstatus nennt „nothing sent to the LWZ“. Bisher wurden die Vormerkungen verworfen, die Einstellfelder zeigten aber weiter den nicht geschriebenen Wert (bis zum nächsten regulären Lesen, bis zu 60 Minuten). Nach einem gesendeten SET mit fehlgeschlagenem Rücklesen bleibt es wie bisher: Vormerkung weg, Anzeige zeigt den Gerätewert.

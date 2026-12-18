@@ -1,6 +1,6 @@
 # Übergabe LWZ303 → ESPHome
 
-15.12.2026 · Projektversion 0.14.0 · Geräte-Firmware 2.16 · ESPHome 2026.10.2
+18.12.2026 · Projektversion 0.15.0 · Geräte-Firmware 2.16 · ESPHome 2026.10.2
 
 ## Ziel und belegter Stand
 
@@ -73,7 +73,7 @@ Die Referenzprofile 2.06, 2.14 und 2.14j unterscheiden sich. Der Verweis `F2type
 Die vollständige Liste offener Punkte steht in der [Roadmap](../ROADMAP.md#offene-punkte-ohne-versionszuordnung). Sie ist bewusst noch keiner Version zugeordnet. Die wichtigsten:
 
 1. **Heizprogramm 2 (HP2) am Gerät abgleichen.** Die Herstelleranleitung für die ältere LWZ-303-Bedienung beschreibt HP1 und HP2 als zwei Absenkprogramme derselben Heizung. v0.8.1 zeigt den zweiten Eintrag aus Block `0B` (FHEM `progHC2`) deshalb standardmäßig als „Wochenprogramm Heizprogramm 2“ (`heating_weekly_program_hc2`) an. Der Decoder ist unverändert. Am Gerät HP1 und HP2 mit unterschiedlichen Zeiten und Wochentagen einstellen und prüfen, dass die Anzeigen getrennt richtig folgen. Die Anleitung nennt auch 24:00, das der aktuelle Decoder als unbekannt behandelt. Prüfen, wie die LWZ diesen Wert tatsächlich überträgt. [Herstelleranleitung, Seite 4](https://www.stiebel-eltron.com/static/ste/docportal/manual/DM0000017729-iau.pdf#page=4) und [FHEM-Layout](references/fhem/00_THZ.pm#L113)
-2. **Firmware 2.16.** Ersatzoffsets für die sHC1-Innentemperatur sowie je zwei Ist-/Soll-Drehzahlen aus `E8` fehlen. Für die Lüfterdiagnose gilt `sGlobal` als Standard. F6-Übersteuerungspriorität, F5/F6 im realen Fehlerfall, die P59-Phase der Lüftung (meldet `ProgStateFAN` 4/5, welche Stufe läuft), Verdichterzweck und Booster-Zuordnung weiter prüfen. Aktive Solarfunktion und andere Modelle brauchen eigene Geräteprüfungen. [Decodergrenzen](DECODER-FW2.16.md) und [Booster-Zuordnung](BOOSTER-ZUORDNUNG.md)
+2. **Firmware 2.16.** Ersatzoffsets für die sHC1-Innentemperatur sowie je zwei Ist-/Soll-Drehzahlen aus `E8` fehlen. Für die Lüfterdiagnose gilt `sGlobal` als Standard. F6-Übersteuerungspriorität, F5/F6 im realen Fehlerfall, die P59-Phase der Lüftung (meldet `ProgStateFAN` 4/5, welche Stufe läuft), Verdichterzweck und Booster-Zuordnung weiter prüfen. Ventile und Mischer: v0.15.0 liefert zusätzlich die FHEM-Referenzvariante FBglob (generisch) als Entitäten mit Marker „[Ref FBglob-generisch]“; die bisherigen Entitäten entsprechen FBglob206/214. Am Gerät ist keine Variante bestätigt. Die F2-Varianten (`F2ctrl` Versatz 23, `F2type` Versatz 41) sind noch offen. Aktive Solarfunktion und andere Modelle brauchen eigene Geräteprüfungen. [Decodergrenzen](DECODER-FW2.16.md) und [Booster-Zuordnung](BOOSTER-ZUORDNUNG.md)
 3. **Schreibfunktionen.** Das gesammelte Schreiben aus v0.10.0 funktioniert laut Nutzer am Gerät (07.12.2026). Neu hinzugefügte Parameter-Schreibwege brauchen gezielte Gerätetests, zuerst P78 Bivalenzpunkt aus v0.10.1 (negativer Wert, Rücklesen am Display prüfen). Seit v0.12.0 ist P47 einstellbar (Block `03`, 0–20 min); der Schreibweg für Block `03` ist am Gerät noch nicht geprüft, P47 steht an der Anlage auf 0 min (Standard 20). Für P86 fehlt ein belegter 2.x-Zugriff. `0A05A3` aus einer neueren Protokollgeneration wird nicht verwendet. Bearbeitung und Rückschreiben der Wochenprogramme sowie HA-Auswertungen bleiben geplant. [Roadmap](../ROADMAP.md)
 
 ## Weiterarbeiten
