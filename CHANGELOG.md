@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.1 - 2026-12-18
+
+- **Generische FBglob-Referenzen entfernt.** Die vier Entitäten „[Ref FBglob-generisch]“ aus 0.15.0 passen nicht zu FW 2.16 SOL und sind entfernt. Die Ventilzuordnung folgt der Montageanleitung (Umschaltventil = 4/2-Wegeventil, Pos. 43; Heat-Pipe-Ventil = Pos. 48) und dem Layout FBglob206/214.
+- **Mischer als Heizkreis 2 beschrieben.** Laut Anschlussschema (Seite 24) gehört das Mischventil zu Heizkreis 2. Die Hilfetexte nennen das jetzt; die Entitätsnamen bleiben unverändert.
+- Tests angepasst (Zählwerte 80/50/78, Host-Test nur 206/214), `esphome config` für lokale Varianten geprüft.
+
 ## 0.15.0 - 2026-12-18
 
 - **Ventile und Mischer nach Herstellerdoku zugeordnet (FW 2.16).** Die bisherigen Entitäten folgen dem FHEM-Layout FBglob206/214 und bleiben unverändert (Namen wegen Entitäts-ID-Stabilität). Laut Montageanleitung entspricht das Umschaltventil dem 4/2-Wegeventil (Pos. 43, Bit 2 des unteren Nibbles von Byte 20), das Heat-Pipe-Ventil dem Heat-Pipe-Magnetventil (Pos. 48, Bit 3). Im Beobachtungszeitraum schaltete das Umschaltventil nur während „Abtauen“; das Heat-Pipe-Ventil nie. Die Mischer-Bits (Position 47) gehören laut Anschlussschema Seite 24 zu Heizkreis 2; bisher nicht geschaltet.

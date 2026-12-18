@@ -1,6 +1,6 @@
 # Übergabe LWZ303 → ESPHome
 
-18.12.2026 · Projektversion 0.15.0 · Geräte-Firmware 2.16 · ESPHome 2026.10.2
+18.12.2026 · Projektversion 0.15.1 · Geräte-Firmware 2.16 · ESPHome 2026.10.2
 
 ## Ziel und belegter Stand
 

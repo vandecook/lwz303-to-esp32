@@ -1,4 +1,4 @@
-# LWZ303 to ESP32 – v0.15.0
+# LWZ303 to ESP32 – v0.15.1
 
 ## Zweck des Projekts
 
