@@ -151,8 +151,6 @@ void LWZ2Component::invalidate_block_(uint8_t command) {
     INVALIDATE_BINARY(compressor); INVALIDATE_BINARY(heating_circuit_pump); INVALIDATE_BINARY(dhw_pump);
     INVALIDATE_BINARY(solar_pump); INVALIDATE_BINARY(booster_stage1); INVALIDATE_BINARY(booster_stage2);
     INVALIDATE_BINARY(diverter_valve); INVALIDATE_BINARY(heat_pipe_valve); INVALIDATE_BINARY(heating_active); INVALIDATE_BINARY(dhw_active);
-    INVALIDATE_BINARY(diverter_valve_generic); INVALIDATE_BINARY(heat_pipe_valve_generic);
-    INVALIDATE_BINARY(mixer_open_generic); INVALIDATE_BINARY(mixer_closed_generic);
   } else if (command == 0xE8) {
     INVALIDATE_SENSOR(supply_fan_speed); INVALIDATE_SENSOR(exhaust_fan_speed);
     INVALIDATE_SENSOR(supply_fan_airflow_set); INVALIDATE_SENSOR(exhaust_fan_airflow_set);

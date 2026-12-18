@@ -793,8 +793,6 @@ void LWZ2Component::parse_fb_(const uint8_t *d, size_t len) {
     const bool diverter = lower & 0x04;
     const bool heat_pipe = lower & 0x08;
     this->publish_status_bits_(compressor, heating_pump, dhw_pump, solar, booster1, booster2, diverter, heat_pipe);
-    // Reference variant FHEM FBglob (generic, docs/references/fhem/00_THZ.pm): same byte, other bit assignment.
-    this->publish_generic_valve_bits_(lower & 0x08, lower & 0x04, lower & 0x01, lower & 0x02);
   }
 
   if (this->exhaust_fan_power_sensor_ != nullptr)
@@ -855,17 +853,6 @@ void LWZ2Component::parse_09_(const uint8_t *d, size_t len) {
   if (len >= 6 && this->heating_hours_sensor_ != nullptr) this->heating_hours_sensor_->publish_state(be16u_(d + 4));
   if (len >= 8 && this->dhw_hours_sensor_ != nullptr) this->dhw_hours_sensor_->publish_state(be16u_(d + 6));
   if (len >= 10 && this->cooling_hours_sensor_ != nullptr) this->cooling_hours_sensor_->publish_state(be16u_(d + 8));
-}
-
-void LWZ2Component::publish_generic_valve_bits_(bool diverter, bool heat_pipe, bool mixer_open, bool mixer_closed) {
-  if (this->diverter_valve_generic_binary_sensor_ != nullptr)
-    this->diverter_valve_generic_binary_sensor_->publish_state(diverter);
-  if (this->heat_pipe_valve_generic_binary_sensor_ != nullptr)
-    this->heat_pipe_valve_generic_binary_sensor_->publish_state(heat_pipe);
-  if (this->mixer_open_generic_binary_sensor_ != nullptr)
-    this->mixer_open_generic_binary_sensor_->publish_state(mixer_open);
-  if (this->mixer_closed_generic_binary_sensor_ != nullptr)
-    this->mixer_closed_generic_binary_sensor_->publish_state(mixer_closed);
 }
 
 void LWZ2Component::publish_status_bits_(bool compressor, bool heating_pump, bool dhw_pump, bool solar_pump,

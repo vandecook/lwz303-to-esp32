@@ -2,9 +2,11 @@
 
 ## 0.15.0 - 2026-12-18
 
-- **FHEM-Referenzvarianten für Ventile und Mischer (FW 2.16).** Zusätzlich zu den bisherigen Werten gibt es vier Entitäten nach dem FHEM-Layout `FBglob` (generisch) mit Marker „[Ref FBglob-generisch]“: Umschaltventil (unteres Nibble Byte 20, Bit 3), Heat-Pipe-Ventil (Bit 2), Mischer auf (Bit 0) und Mischer zu (Bit 1). Die bisherigen Entitäten tragen für den Vergleich implizit die Referenz FBglob206/214 (Bit 2 Umschaltventil, Bit 3 Heat-Pipe-Ventil); ihre Namen bleiben aus Gründen der Entitäts-ID-Stabilität unverändert.
-- Geprüft: Zuordnung beider Varianten im Host-Test (`tests/test_component.cpp`), 14 Python-Tests. Die FHEM-Varianten für F2 (Abschnitt `F2ctrl`, Versatz 23, und `F2type`, Versatz 41) sind noch nicht umgesetzt.
-- Am Gerät noch nicht geprüft; neue Entitäten sind standardmäßig deaktiviert.
+- **Ventile und Mischer nach Herstellerdoku zugeordnet (FW 2.16).** Die bisherigen Entitäten folgen dem FHEM-Layout FBglob206/214 und bleiben unverändert (Namen wegen Entitäts-ID-Stabilität). Laut Montageanleitung entspricht das Umschaltventil dem 4/2-Wegeventil (Pos. 43, Bit 2 des unteren Nibbles von Byte 20), das Heat-Pipe-Ventil dem Heat-Pipe-Magnetventil (Pos. 48, Bit 3). Im Beobachtungszeitraum schaltete das Umschaltventil nur während „Abtauen“; das Heat-Pipe-Ventil nie. Die Mischer-Bits (Position 47) gehören laut Anschlussschema Seite 24 zu Heizkreis 2; bisher nicht geschaltet.
+- **Entfernt:** die vier Referenzentitäten nach generischem FBglob-Layout („[Ref FBglob-generisch]“). Die Zuordnung der Ventilbits war gegenüber der Herstellerdoku vertauscht, und die Mischer-Bits zeigten Pumpenzustände. Das Layout passt nicht zu FW 2.16 SOL.
+- Die Hilfetexte nennen die Mischer jetzt „Mischer Heizkreis 2“. Der Entitätsname bleibt „Mischer fährt auf/zu (Statusbit)“.
+- Geprüft: Host-Tests (Bit-Zuordnung 206/214), 14 Python-Tests, `esphome config` für lokale Varianten.
+- Am Gerät noch nicht bestätigt; neue Entitäten sind standardmäßig deaktiviert. Die FHEM-Varianten für F2 (`F2ctrl`, Versatz 23, und `F2type`, Versatz 41) sind weiter offen.
 
 ## 0.14.0 - 2026-12-15
 

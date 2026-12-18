@@ -3,7 +3,7 @@
   "upstream": "https://github.com/esphome/esphome-webserver",
   "header_sha256": "b9d1211e0f0a75d196e7c6fc4ee7c213b7cf56b434f662823feeeb2df65d519f",
   "upstream_module_sha256": "31b6295c324dacfbe6e477d032904e02908adaf9db7744adbc95b595a2286e6e",
-  "entity_help_sha256": "4ef8e175564ef81ab4f76e145f81e628d0baad227b87ae8b19d61394e5f572ba",
+  "entity_help_sha256": "8eea43abb0e32db253f099da80c3532ef4d9ec54e35513d787bfef00d3d3b0fd",
   "help_sha256": "30a1e02ee6dfce313dbd409d83b6acc8fb63a2ac3c87c99e176709f54122d08b",
-  "combined_sha256": "3949cbae4e0e3a69e5d8fb011a34c3a381533ce7cb048dfe2ad6bab8bb16f2ac"
+  "combined_sha256": "e312fe6db9dc010c1f91e84229c3e453f2f0db588559eccf400f585f9d3e04cc"
 }

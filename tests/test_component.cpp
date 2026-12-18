@@ -134,23 +134,18 @@ int main() {
   v062_tests();
   v07_tests();
   staged_tests();
-  // FHEM reference variants share FB byte 20 (lower nibble): 206/214 and FBglob generic swap valve bits.
+  // FB byte 20 lower nibble, 206/214 layout (FHEM FBglob206/214, Montageanleitung Pos. 43/48): bit 2 = 4/2-Wegeventil, bit 3 = Heat-Pipe-Ventil.
   {
-    Test t; binary_sensor::BinarySensor diverter, heat_pipe, diverter_g, heat_pipe_g, mixer_open_g, mixer_closed_g;
+    Test t; binary_sensor::BinarySensor diverter, heat_pipe;
     t.set_diverter_valve_binary_sensor(&diverter); t.set_heat_pipe_valve_binary_sensor(&heat_pipe);
-    t.set_diverter_valve_generic_binary_sensor(&diverter_g); t.set_heat_pipe_valve_generic_binary_sensor(&heat_pipe_g);
-    t.set_mixer_open_generic_binary_sensor(&mixer_open_g); t.set_mixer_closed_generic_binary_sensor(&mixer_closed_g);
     t.setup();
-    std::vector<uint8_t> fb(32); fb[20]=0x04; // 206/214: diverter (bit 2); generic: heat pipe (bit 2).
+    std::vector<uint8_t> fb(32); fb[20]=0x04;
     t.parse_frame_(0xFB,frame(0xFB,fb));
-    assert(diverter.state && !heat_pipe.state && !diverter_g.state && heat_pipe_g.state);
-    assert(!mixer_open_g.state && !mixer_closed_g.state);
-    fb[20]=0x0F; t.parse_frame_(0xFB,frame(0xFB,fb)); // All four lower-nibble bits set.
-    assert(diverter.state && heat_pipe.state && diverter_g.state && heat_pipe_g.state);
-    assert(mixer_open_g.state && mixer_closed_g.state);
-    fb[20]=0x08; t.parse_frame_(0xFB,frame(0xFB,fb)); // Generic diverter (bit 3); 206 heat pipe (bit 3).
-    assert(!diverter.state && heat_pipe.state && diverter_g.state && !heat_pipe_g.state);
-    assert(!mixer_open_g.state && !mixer_closed_g.state);
+    assert(diverter.state && !heat_pipe.state);
+    fb[20]=0x0F; t.parse_frame_(0xFB,frame(0xFB,fb));
+    assert(diverter.state && heat_pipe.state);
+    fb[20]=0x08; t.parse_frame_(0xFB,frame(0xFB,fb));
+    assert(!diverter.state && heat_pipe.state);
   }
   // Decoder fixtures are derived from the documented FHEM offsets, not hardware captures.
   for (const auto *profile : {"2.06", "2.14", "2.14j", "2.16"}) {

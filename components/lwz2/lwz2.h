@@ -180,10 +180,6 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   LWZ2_BINARY_SETTER(booster_stage2)
   LWZ2_BINARY_SETTER(diverter_valve)
   LWZ2_BINARY_SETTER(heat_pipe_valve)
-  LWZ2_BINARY_SETTER(diverter_valve_generic)
-  LWZ2_BINARY_SETTER(heat_pipe_valve_generic)
-  LWZ2_BINARY_SETTER(mixer_open_generic)
-  LWZ2_BINARY_SETTER(mixer_closed_generic)
   LWZ2_BINARY_SETTER(heating_active)
   LWZ2_BINARY_SETTER(dhw_active)
   LWZ2_BINARY_SETTER(communication_ok)
@@ -453,8 +449,6 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   void publish_weekly_program_(uint8_t command, const uint8_t *data, size_t len);
   void publish_status_bits_(bool compressor, bool heating_pump, bool dhw_pump, bool solar_pump,
                             bool booster1, bool booster2, bool diverter, bool heat_pipe);
-  // FHEM FBglob generic layout (lower nibble of byte 20): publishes only the *_generic entities.
-  void publish_generic_valve_bits_(bool diverter, bool heat_pipe, bool mixer_open, bool mixer_closed);
   void update_communication_state_();
   void publish_stale_numeric_states_();
 
@@ -515,10 +509,6 @@ class LWZ2Component : public Component, public uart::UARTDevice {
   LWZ2_BINARY_MEMBER(booster_stage2)
   LWZ2_BINARY_MEMBER(diverter_valve)
   LWZ2_BINARY_MEMBER(heat_pipe_valve)
-  LWZ2_BINARY_MEMBER(diverter_valve_generic)
-  LWZ2_BINARY_MEMBER(heat_pipe_valve_generic)
-  LWZ2_BINARY_MEMBER(mixer_open_generic)
-  LWZ2_BINARY_MEMBER(mixer_closed_generic)
   LWZ2_BINARY_MEMBER(heating_active)
   LWZ2_BINARY_MEMBER(dhw_active)
   LWZ2_BINARY_MEMBER(communication_ok)

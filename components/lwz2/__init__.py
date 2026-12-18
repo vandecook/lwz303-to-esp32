@@ -75,10 +75,6 @@ CONF_BOOSTER_STAGE1 = "booster_stage1"
 CONF_BOOSTER_STAGE2 = "booster_stage2"
 CONF_DIVERTER_VALVE = "diverter_valve"
 CONF_HEAT_PIPE_VALVE = "heat_pipe_valve"
-CONF_DIVERTER_VALVE_GENERIC = "diverter_valve_generic"
-CONF_HEAT_PIPE_VALVE_GENERIC = "heat_pipe_valve_generic"
-CONF_MIXER_OPEN_GENERIC = "mixer_open_generic"
-CONF_MIXER_CLOSED_GENERIC = "mixer_closed_generic"
 CONF_HEATING_ACTIVE = "heating_active"
 CONF_DHW_ACTIVE = "dhw_active"
 CONF_COMMUNICATION_OK = "communication_ok"
@@ -278,10 +274,6 @@ CONFIG_SCHEMA = (
             cv.Optional(CONF_BOOSTER_STAGE2): binary_sensor.binary_sensor_schema(),
             cv.Optional(CONF_DIVERTER_VALVE): binary_sensor.binary_sensor_schema(),
             cv.Optional(CONF_HEAT_PIPE_VALVE): binary_sensor.binary_sensor_schema(),
-            cv.Optional(CONF_DIVERTER_VALVE_GENERIC): binary_sensor.binary_sensor_schema(),
-            cv.Optional(CONF_HEAT_PIPE_VALVE_GENERIC): binary_sensor.binary_sensor_schema(),
-            cv.Optional(CONF_MIXER_OPEN_GENERIC): binary_sensor.binary_sensor_schema(),
-            cv.Optional(CONF_MIXER_CLOSED_GENERIC): binary_sensor.binary_sensor_schema(),
             cv.Optional(CONF_HEATING_ACTIVE): binary_sensor.binary_sensor_schema(),
             cv.Optional(CONF_DHW_ACTIVE): binary_sensor.binary_sensor_schema(),
             cv.Optional(CONF_COMMUNICATION_OK): binary_sensor.binary_sensor_schema(
@@ -460,10 +452,6 @@ async def to_code(config):
         CONF_BOOSTER_STAGE2: "set_booster_stage2_binary_sensor",
         CONF_DIVERTER_VALVE: "set_diverter_valve_binary_sensor",
         CONF_HEAT_PIPE_VALVE: "set_heat_pipe_valve_binary_sensor",
-        CONF_DIVERTER_VALVE_GENERIC: "set_diverter_valve_generic_binary_sensor",
-        CONF_HEAT_PIPE_VALVE_GENERIC: "set_heat_pipe_valve_generic_binary_sensor",
-        CONF_MIXER_OPEN_GENERIC: "set_mixer_open_generic_binary_sensor",
-        CONF_MIXER_CLOSED_GENERIC: "set_mixer_closed_generic_binary_sensor",
         CONF_HEATING_ACTIVE: "set_heating_active_binary_sensor",
         CONF_DHW_ACTIVE: "set_dhw_active_binary_sensor",
         CONF_COMMUNICATION_OK: "set_communication_ok_binary_sensor",
